@@ -168,6 +168,15 @@
     background: #572818;
 }
 
+.mystere-contenu .mystere-bouton-secondaire {
+    background: transparent;
+    color: #6a351f;
+}
+
+.mystere-contenu .mystere-bouton-secondaire:hover {
+    background: #ffeac0;
+}
+
 .mystere-egeor :is(a, button, input, label):focus-visible {
     outline: 2px solid #236854;
     outline-offset: 3px;
@@ -648,6 +657,13 @@
     text-transform: uppercase;
 }
 
+.mystere-reussite .mystere-actions-potion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
 .mystere-flacon-reussite {
     display: grid;
     justify-items: center;
@@ -681,6 +697,10 @@
     .mystere-groupes-parchemins,
     .mystere-cartes {
         gap: 0.5rem;
+    }
+
+    .mystere-cartes {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .mystere-carte {

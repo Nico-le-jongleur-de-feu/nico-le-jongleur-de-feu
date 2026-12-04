@@ -306,6 +306,8 @@ function installerPotionEgeor(formulaire) {
     const details = document.querySelector('#mystere-choix-preparation');
     const retour = document.querySelector('#mystere-potion-retour');
     const reussite = document.querySelector('#mystere-potion-reussie');
+    const lienDiplome = document.querySelector('#mystere-voir-diplome');
+    const diplomeNonEnregistre = document.querySelector('#mystere-diplome-non-enregistre');
     const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
     let finPreparation;
 
@@ -344,6 +346,9 @@ function installerPotionEgeor(formulaire) {
                 } catch {
                     // La potion peut réussir même si le navigateur bloque le stockage.
                 }
+                const diplomeEnregistre = lirePotionEgeor();
+                lienDiplome.hidden = !diplomeEnregistre;
+                diplomeNonEnregistre.hidden = diplomeEnregistre;
                 preparation.close();
                 reussite.showModal();
                 reussite.querySelector('h2').focus({ preventScroll: true });
