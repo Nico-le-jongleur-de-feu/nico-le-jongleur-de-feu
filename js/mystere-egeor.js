@@ -2,54 +2,54 @@
 
 const parcheminsEgeor = [
     {
-        id: 'boule-de-feu', nom: 'Boule de feu', formule: 'Ignis Spharea',
+        id: 'boule-de-feu', element: 'feu', nom: 'Boule de feu', formule: 'Ignis Spharea',
         image: 'labo-boule-de-feu-parchemin.webp', parcheminIntegre: true,
         sort: 'Invoque une sphère de flammes capable d’illuminer la nuit.',
         enigme: 'Lis les lettres de ton parchemin en allant de la plus petite à la plus grande flamme. Le nom de la créature te révèlera l’ingrédient secret.'
     },
     {
-        id: 'souffle-du-dragon', nom: 'Souffle du dragon', formule: 'Draco Ignis',
+        id: 'souffle-du-dragon', element: 'feu', nom: 'Souffle du dragon', formule: 'Draco Ignis',
         image: 'labo-souffle-du-dragon.webp',
         sort: 'Libère la puissance du souffle d’un dragon. Attention aux sourcils !',
         enigme: 'Compare les créatures et leurs ombres sur ton parchemin. Quelle créature a reçu une ombre qui n’est pas la sienne ? Son nom te guidera vers l’ingrédient secret.'
     },
     {
-        id: 'glace', nom: 'Éclats de glace', formule: 'Glacius Aeternum',
+        id: 'glace', element: 'eau', nom: 'Éclats de glace', formule: 'Glacius Aeternum',
         image: 'grimoire-eclats-de-glace.webp',
         sort: 'Transforme l’eau en cristaux de glace enchantés, même au cœur de l’été.',
         enigme: 'Les vrais flocons de neige ont six branches, ni plus ni moins. Compte les vrais flocons sur ton parchemin, cela te donnera la quantité de l’ingrédient secret en grammes.'
     },
     {
-        id: 'vague', nom: 'Vague déferlante', formule: 'Aqua Maxima',
+        id: 'vague', element: 'eau', nom: 'Vague déferlante', formule: 'Aqua Maxima',
         image: 'grimoire-vague-deferlante.webp',
         sort: 'Invoque une puissante vague d’eau capable de tout emporter.',
         enigme: 'Repère la goutte la plus sombre. Quel nombre y est rattaché ?  C’est la quantité de l’ingrédient secret en grammes.'
     },
     {
-        id: 'mur-de-pierres', nom: 'Mur de pierres', formule: 'Terra Protectum',
-        image: 'labo-mur-de-pierres.webp', parcheminIntegre: true,
-        sort: 'Dresse un solide mur de pierre pour te protéger des attaques et des regards.',
-        enigme: 'Pars du bas du mur et remonte jusqu’au sommet. Chaque pierre porte la somme des deux pierres juste en dessous. Le nombre tout en haut t’indique l’heure à laquelle préparer la potion.'
-    },
-    {
-        id: 'roches-dechainees', nom: 'Roches déchaînées', formule: 'Petra Ruina',
-        image: 'labo-roches-dechainees.webp',
-        sort: 'Déchaîne une avalanche de rochers. Attention aux orteils !',
-        enigme: 'Lis les pierres de ton parchemin de gauche à droite. Cherche chaque rune dans la table d’Egéor et note sa lettre. Le mot te donnera le moment où préparer la potion.',
-        tableRunes: true
-    },
-    {
-        id: 'vent', nom: 'Tempête de vent', formule: 'Ventus Spiralus',
+        id: 'vent', element: 'air', nom: 'Tempête de vent', formule: 'Ventus Spiralus',
         image: 'grimoire-tempete-de-vent.webp',
         sort: 'Invoque une puissante tornade. Très pratique pour balayer sans balai !',
         enigme: 'Repère les trois girouettes dont la flèche pointe vers l’orient. Le bon récipient porte les trois symboles de ces girouettes.',
         lienRecipient: true
     },
     {
-        id: 'foudre', nom: 'Foudre céleste', formule: 'Fulmen Arcana',
+        id: 'foudre', element: 'air', nom: 'Foudre céleste', formule: 'Fulmen Arcana',
         image: 'grimoire-foudre-celeste.webp',
         sort: 'Fait tomber un puissant éclair. Rien de tel pour recharger ses batteries !',
         enigme: 'Repère les objets qui ne sont pas en métal et qui laissent difficilement passer le courant électrique. On les appelle des isolants. Prends la première lettre du nom de chaque objet isolant et remets ces lettres dans le bon ordre. Le mot secret te révélera à qui appartient le bon récipient.'
+    },
+    {
+        id: 'mur-de-pierres', element: 'terre', nom: 'Mur de pierres', formule: 'Terra Protectum',
+        image: 'labo-mur-de-pierres.webp', parcheminIntegre: true,
+        sort: 'Dresse un solide mur de pierre pour te protéger des attaques et des regards.',
+        enigme: 'Pars du bas du mur et remonte jusqu’au sommet. Chaque pierre porte la somme des deux pierres juste en dessous. Le nombre tout en haut t’indique l’heure à laquelle préparer la potion.'
+    },
+    {
+        id: 'roches-dechainees', element: 'terre', nom: 'Roches déchaînées', formule: 'Petra Ruina',
+        image: 'labo-roches-dechainees.webp',
+        sort: 'Déchaîne une avalanche de rochers. Attention aux orteils !',
+        enigme: 'Lis les pierres de ton parchemin de gauche à droite. Cherche chaque rune dans la table d’Egéor et note sa lettre. Le mot te donnera le moment où préparer la potion.',
+        tableRunes: true
     }
 ];
 
@@ -234,7 +234,7 @@ function installerCollectionEgeor(formulaire) {
         scelle.append(faceParcheminEgeor(parchemin, false), noeudEgeor('span', 'Saisir la formule', 'mystere-action-parchemin'));
         cadre.append(scelle);
         carte.append(entete, enigmeParcheminEgeor(parchemin), cadre);
-        registre.append(carte);
+        registre.querySelector('#parchemins-' + parchemin.element).append(carte);
         cartes.set(parchemin.id, { carte, titre, etat, cadre, parchemin });
     }
 

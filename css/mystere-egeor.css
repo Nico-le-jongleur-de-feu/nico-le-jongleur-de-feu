@@ -178,10 +178,20 @@
     font-weight: 700;
 }
 
+.mystere-groupes-parchemins,
 .mystere-cartes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;
+}
+
+.mystere-cartes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mystere-cartes:target {
+    border-radius: 0.35rem;
+    outline: 2px solid #e8bb7e;
+    outline-offset: 0.25rem;
 }
 
 .mystere-carte {
@@ -283,6 +293,15 @@
 .mystere-potion legend {
     padding-inline: 0.25rem;
     font-size: 1.18rem;
+}
+
+.mystere-potion .mystere-indice {
+    margin-bottom: 0.65rem;
+    font-size: 0.95rem;
+}
+
+.mystere-indice a {
+    text-decoration: underline;
 }
 
 .mystere-options,
@@ -659,6 +678,7 @@
         grid-template-columns: 1fr;
     }
 
+    .mystere-groupes-parchemins,
     .mystere-cartes {
         gap: 0.5rem;
     }

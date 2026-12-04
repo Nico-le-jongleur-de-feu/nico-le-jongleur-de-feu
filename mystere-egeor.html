@@ -117,8 +117,9 @@
                 </div>
                 <noscript><p>Active JavaScript pour tenter la potion.</p></noscript>
                 <form id="mystere-potion" class="mystere-potion" hidden>
-                    <fieldset>
+                    <fieldset aria-describedby="indice-ingredient">
                         <legend>Quel est l’ingrédient secret ?</legend>
+                        <p id="indice-ingredient" class="mystere-indice">Pour trouver la réponse, résolvez l’énigme d’un <a href="#parchemins-feu">parchemin de feu</a>.</p>
                         <div class="mystere-options">
                             <label><input type="radio" name="ingredient" value="gobelin" required> Oreille séchée de gobelin</label>
                             <label><input type="radio" name="ingredient" value="phenix" required> Plume de phénix</label>
@@ -126,8 +127,9 @@
                             <label><input type="radio" name="ingredient" value="griffon" required> Griffe de griffon</label>
                         </div>
                     </fieldset>
-                    <fieldset>
+                    <fieldset aria-describedby="indice-quantite">
                         <legend>Quelle quantité faut-il ?</legend>
+                        <p id="indice-quantite" class="mystere-indice">Pour trouver la réponse, résolvez l’énigme d’un <a href="#parchemins-eau">parchemin d’eau</a>.</p>
                         <div class="mystere-options mystere-quantites">
                             <label><input type="radio" name="quantite" value="3" required> 3 g</label>
                             <label><input type="radio" name="quantite" value="4" required> 4 g</label>
@@ -135,12 +137,14 @@
                             <label><input type="radio" name="quantite" value="6" required> 6 g</label>
                         </div>
                     </fieldset>
-                    <fieldset id="recipient-potion">
+                    <fieldset id="recipient-potion" aria-describedby="indice-recipient">
                         <legend>Quel récipient faut-il choisir ?</legend>
+                        <p id="indice-recipient" class="mystere-indice">Pour trouver la réponse, résolvez l’énigme d’un <a href="#parchemins-air">parchemin d’air</a>.</p>
                         <div id="mystere-recipients" class="mystere-recipients"></div>
                     </fieldset>
-                    <fieldset>
+                    <fieldset aria-describedby="indice-heure">
                         <legend>Quand faut-il préparer la potion ?</legend>
+                        <p id="indice-heure" class="mystere-indice">Pour trouver la réponse, résolvez l’énigme d’un <a href="#parchemins-terre">parchemin de terre</a>.</p>
                         <div class="mystere-options">
                             <label><input type="radio" name="heure" value="matin" required> Le matin</label>
                             <label><input type="radio" name="heure" value="midi" required> À midi</label>
@@ -169,7 +173,12 @@
                     </form>
                     <noscript><p>Active JavaScript pour ouvrir les parchemins dans ton navigateur.</p></noscript>
                 </section>
-                <div id="mystere-parchemins" class="mystere-cartes"></div>
+                <div id="mystere-parchemins" class="mystere-groupes-parchemins">
+                    <section id="parchemins-feu" class="mystere-cartes" aria-label="Parchemins de feu" tabindex="-1"></section>
+                    <section id="parchemins-eau" class="mystere-cartes" aria-label="Parchemins d’eau" tabindex="-1"></section>
+                    <section id="parchemins-air" class="mystere-cartes" aria-label="Parchemins d’air" tabindex="-1"></section>
+                    <section id="parchemins-terre" class="mystere-cartes" aria-label="Parchemins de terre" tabindex="-1"></section>
+                </div>
             </section>
             <section class="mystere-panneau mystere-hibou" id="hibou" aria-labelledby="titre-hibou">
                 <h2 id="titre-hibou">Envoyer un hibou à Egéor</h2>
