@@ -1,0 +1,2342 @@
+.labo {
+    --labo-grain: url('../Images/labo-fond-parchemin.webp');
+    min-height: 85vh;
+}
+
+.labo [hidden] {
+    display: none !important;
+}
+
+.labo-largeur {
+    width: min(100% - 2rem, 67rem);
+    margin-inline: auto;
+}
+
+.labo-entete {
+    min-height: 12rem;
+    display: grid;
+    align-items: end;
+    background: linear-gradient(90deg, #21120cf0, #21120c78 75%, #21120c45),
+        #28190f url('../Images/academie-egeor-laboratoire.webp') center / cover no-repeat;
+    border-bottom: 1px solid #92612e;
+}
+
+.labo-entete .labo-largeur {
+    padding-block: 1.4rem;
+}
+
+.labo-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    color: #ffe4af;
+}
+
+.labo a {
+    text-underline-offset: 0.2em;
+}
+
+.labo h1 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(2.15rem, 6vw, 4.65rem);
+    line-height: 1.07;
+}
+
+.labo-contenu {
+    padding-block: 1.5rem 3.5rem;
+}
+
+.labo .labo-panneau {
+    max-width: none;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid #b98544;
+    border-radius: 0.32rem;
+    background: radial-gradient(ellipse at 42% 26%, #fff0cc 0, #f1d29a 80%, #e8ba79);
+    color: var(--encre);
+    box-shadow: inset 0 0 0 4px #d19b6166, inset 0 0 0 5px #925a336b, 0 14px 36px #160d0a99;
+    scroll-margin-top: 6rem;
+}
+
+.labo-panneau h2 {
+    margin: 0;
+    color: #512819;
+    font: 700 clamp(1.55rem, 3.4vw, 2.4rem)/1.16 var(--titre);
+}
+
+.labo-panneau h2::after {
+    content: none;
+}
+
+.labo .labo-panneau p {
+    color: inherit;
+}
+
+.labo-objectif {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #b48249;
+}
+
+.labo-objectif p {
+    margin-top: 0.4rem;
+}
+
+.labo-objectif:has(.labo-vignette[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.labo-essais-initiation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.labo-essai-initiation {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem 0.2rem 0.25rem;
+    border: 1px solid #aa774d;
+    border-radius: 0.35rem;
+    background: #fff0cc85;
+    font-weight: 700;
+}
+
+.labo-essai-initiation .labo-glyphe {
+    width: 1.6rem;
+    height: 1.6rem;
+    font-size: 0.78rem;
+}
+
+.labo-essai-initiation[data-essaye="true"] {
+    border-color: #698456;
+    background: #e6edcf;
+}
+
+.labo-essai-initiation[data-essaye="true"] .labo-etat-essai {
+    color: #305824;
+}
+
+.labo-illustration-sort {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #9a5d34;
+    border-radius: 50%;
+    background: #edc887 var(--labo-grain) center / 130% auto no-repeat;
+}
+
+.labo-illustration-sort > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.labo-illustration-sort > img[src$="/labo-tempete-neige-trainees.webp"] {
+    scale: 1.6;
+}
+
+.labo-image-parchemin-integre {
+    mask-image: radial-gradient(circle closest-side, #000 65%, transparent 98%);
+}
+
+.labo-vignette {
+    width: clamp(3.75rem, 11vw, 5.2rem);
+    border-width: 2px;
+}
+
+.labo-defis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+}
+
+.labo-defi-lien {
+    min-height: 2.75rem;
+    padding: 0.48rem 0.65rem;
+    border: 1px solid #aa7348;
+    border-radius: 0.25rem;
+    background: #fff1ce;
+    color: var(--encre);
+    font: 1rem/1.25 Georgia, serif;
+    cursor: pointer;
+}
+
+.labo-defi-lien[aria-pressed="true"] {
+    border-color: #376957;
+    color: #17473d;
+    background: #e6edcd;
+    box-shadow: inset 0 0 0 1px #376957;
+}
+
+.labo-defi-lien:disabled {
+    color: #69482d;
+    background: #edcf9f;
+    cursor: default;
+}
+
+.labo-etabli {
+    display: grid;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+}
+
+.labo-composition {
+    display: grid;
+    justify-items: center;
+    align-self: center;
+    gap: 1.15rem;
+}
+
+.labo-bouton-secondaire {
+    min-height: 2.75rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid #986240;
+    border-radius: 0.3rem;
+    background: #fff1ce;
+    color: #683525;
+    font: 700 1rem/1.3 Georgia, serif;
+    cursor: pointer;
+}
+
+.labo-bouton-secondaire:enabled:hover {
+    background: #fff8df;
+}
+
+.labo-bouton-secondaire:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.labo-cercles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.labo-phase {
+    width: min(100%, 17rem);
+}
+
+.labo-phase:not(:only-child) {
+    width: min(100%, 12.5rem);
+}
+
+.labo-phase-nom {
+    margin-bottom: 0.35rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.labo-dialogue {
+    position: fixed;
+    margin: auto;
+    width: min(100% - 1.5rem, 34rem);
+    max-height: min(85dvh, 36rem);
+    padding: clamp(0.9rem, 3vw, 1.6rem);
+    border: 2px solid #9a5d34;
+    border-radius: 0.45rem;
+    background: #f7ddb0;
+    color: var(--encre);
+    box-shadow: 0 15px 44px #150b07a6;
+    text-align: left;
+}
+
+.labo-dialogue::backdrop {
+    background: #130b08b8;
+}
+
+.labo-dialogue-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+}
+
+.labo-recit-initiation {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.labo-recit-initiation p + p {
+    margin-top: 0.65rem;
+}
+
+.labo-dialogue-decouverte {
+    width: min(100% - 1.5rem, 42rem);
+}
+
+.labo-dialogue-decouverte[open],
+.labo-dialogue-initiation[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+}
+
+.labo-fiche-decouverte {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.labo-rune-debloquee {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-block: 0.75rem;
+    padding: 0.65rem;
+    border: 1px solid #66929a;
+    border-radius: 0.3rem;
+    background: #edf2e2;
+}
+
+.labo-rune-debloquee .labo-glyphe {
+    flex: 0 0 2.05rem;
+}
+
+.labo-rune-debloquee .labo-titre-rubrique {
+    margin: 0 0 0.35rem;
+}
+
+.labo-actions-dialogue {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin-top: 1.2rem;
+}
+
+.labo-actions-dialogue a {
+    color: #6c3122;
+    font-weight: 700;
+}
+
+.labo-dialogue h2 {
+    color: #512819;
+    font: 700 clamp(1.15rem, 4vw, 1.55rem)/1.2 var(--titre);
+}
+
+.labo-fin-parcours {
+    text-align: center;
+}
+
+.labo-fin-parcours h2 {
+    text-wrap: balance;
+}
+
+.labo-sceau-elementaliste {
+    display: grid;
+    width: 3.6rem;
+    aspect-ratio: 1;
+    place-items: center;
+    margin: 0.15rem auto 0.85rem;
+    border: 4px double #f1d8ae;
+    border-radius: 50%;
+    background: #285d56;
+    color: #fff0c8;
+    box-shadow: 0 0 0 1px #285d56;
+    font: 700 1.8rem/1 Georgia, serif;
+}
+
+.labo-fin-parcours p {
+    margin: 0.65rem auto 0;
+    max-width: 40ch;
+    line-height: 1.5;
+}
+
+.labo-fin-parcours .labo-actions-dialogue {
+    justify-content: center;
+}
+
+.labo-fin-parcours .labo-bouton {
+    display: inline-grid;
+    place-items: center;
+    color: #fff0cf;
+    text-decoration: none;
+}
+
+.labo-fin-parcours .labo-bouton:hover {
+    background: #5a281a;
+}
+
+.labo-fermer-choix,
+.labo-retirer-rune {
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: #6c3122;
+    cursor: pointer;
+}
+
+.labo-fermer-choix {
+    flex: 0 0 2.75rem;
+    font: 700 1.7rem/1 Georgia, serif;
+}
+
+.labo-retirer-rune {
+    margin-top: 0.35rem;
+    font: 700 1rem Georgia, serif;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.labo-options-runes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: 0.5rem;
+}
+
+.labo-cartes-initiation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 0 0 0.65rem;
+    padding: 0;
+    list-style: none;
+}
+
+.labo-carte-rune {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.65rem 0.4rem;
+    border: 1px solid #aa7348;
+    border-radius: 0.3rem;
+    background: #fff1ce;
+    color: var(--encre);
+    font: 1rem/1.25 Georgia, serif;
+    text-align: center;
+}
+
+.labo-cartes-initiation .labo-carte-rune {
+    gap: 0.15rem;
+    padding: 0.3rem 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.labo-cartes-initiation .labo-glyphe {
+    width: 1.45rem;
+    height: 1.45rem;
+    font-size: 0.9rem;
+}
+
+.labo-cartes-initiation .labo-definition-rune {
+    font-size: 0.8rem;
+}
+
+@media (max-width: 530px), (max-height: 520px) {
+    .labo-dialogue-initiation {
+        width: min(100% - 1rem, 42rem);
+        max-width: none;
+        max-height: calc(100dvh - 1rem);
+        padding: 0.65rem;
+    }
+
+    .labo-dialogue-initiation .labo-dialogue-entete {
+        margin-bottom: 0.5rem;
+    }
+
+    .labo-dialogue-initiation .labo-actions-dialogue {
+        margin-top: 0.65rem;
+    }
+
+    .labo-texte-initiation {
+        font-size: 0.94rem;
+        line-height: 1.35;
+    }
+
+    .labo-recit-initiation p + p {
+        margin-top: 0.4rem;
+    }
+
+    .labo-cartes-initiation .labo-carte-rune {
+        padding-inline: 0.15rem;
+        overflow-wrap: anywhere;
+    }
+
+    .labo-cartes-initiation .labo-definition-rune {
+        font-size: 0.75rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 425px) {
+    .labo-dialogue-initiation {
+        max-height: calc(100dvh - 0.75rem);
+        padding-block: 0.45rem;
+    }
+
+    .labo-dialogue-initiation .labo-dialogue-entete {
+        margin-bottom: 0.35rem;
+    }
+
+    .labo-dialogue-initiation .labo-actions-dialogue {
+        margin-top: 0.35rem;
+    }
+
+    .labo-recit-initiation {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        align-items: start;
+        gap: 0.65rem;
+    }
+
+    .labo-texte-initiation {
+        font-size: 0.9rem;
+        line-height: 1.25;
+    }
+
+    .labo-cartes-initiation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 0;
+    }
+
+    .labo-cartes-initiation .labo-carte-rune {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        justify-items: start;
+        column-gap: 0.2rem;
+    }
+
+    .labo-cartes-initiation .labo-definition-rune {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+
+button.labo-carte-rune {
+    cursor: pointer;
+}
+
+button.labo-carte-rune:hover {
+    background: #fff8df;
+}
+
+.labo-carte-rune[aria-pressed="true"] {
+    border-color: #376957;
+    background: #e6edcd;
+    box-shadow: inset 0 0 0 1px #376957;
+    color: #24574a;
+}
+
+.labo-dialogue button:focus-visible,
+.labo-fiche-decouverte:focus-visible,
+.labo-panneau :is(a, button, summary):focus-visible {
+    outline: 3px solid #176450;
+    outline-offset: 3px;
+}
+
+.labo :is(.labo-emplacement, .labo-bouton):disabled {
+    cursor: default;
+}
+
+.labo-bouton {
+    justify-self: center;
+    min-height: 3rem;
+    padding: 0.6rem 1.15rem;
+    border: 1px solid #632e20;
+    border-radius: 0.32rem;
+    background: #793b28;
+    color: #fff0cf;
+    font: 700 1rem/1.35 Georgia, serif;
+    cursor: pointer;
+}
+
+.labo-bouton:enabled:hover {
+    background: #5a281a;
+}
+
+.labo-bouton:disabled {
+    background: #e3c28f;
+    border-color: #a47849;
+    color: #6a482b;
+}
+
+.labo-scene {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    border: 1px solid #8a5432;
+    border-radius: 0.35rem;
+    background: radial-gradient(ellipse at 52% 67%, transparent 30%, #140e0b60),
+        #21150f url('../Images/labo-salle-egeor.webp') center / cover no-repeat;
+    box-shadow: inset 0 0 35px #0e0907b3;
+    scroll-margin-top: 6rem;
+}
+
+.labo-scene::before {
+    content: '';
+    position: absolute;
+    bottom: 3.2%;
+    left: 15%;
+    width: 30%;
+    height: 5.2%;
+    background: radial-gradient(ellipse, #180e0bd9, #180e0b66 44%, transparent 73%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .labo-scene[data-etat="reussi"][data-animation="secousse"] {
+        isolation: isolate;
+    }
+
+    .labo-scene[data-etat="reussi"][data-animation="secousse"]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: inherit;
+        box-shadow: inherit;
+        animation: labo-sol-tremble 1150ms ease-in-out;
+    }
+}
+
+@keyframes labo-sol-tremble {
+    0%, 100% { transform: none; }
+    12% { transform: translate(-3px, 1px) scale(1.03); }
+    24% { transform: translate(3px, -1px) scale(1.03); }
+    37% { transform: translate(-2.5px, -1px) scale(1.025); }
+    50% { transform: translate(2px, 1px) scale(1.025); }
+    64% { transform: translate(-1.5px, 0) scale(1.015); }
+    78% { transform: translate(1px, 0) scale(1.01); }
+    90% { transform: translate(-0.5px, 0) scale(1.005); }
+}
+
+.labo-egeor {
+    --poses-egeor: url('../Images/labo-egeor-poses-chauve.webp');
+    position: absolute;
+    z-index: 1;
+    width: 58%;
+    aspect-ratio: 1;
+    bottom: 4.5%;
+    left: 3%;
+    background: var(--poses-egeor) left center / 300% 100% no-repeat;
+    transform-origin: 47% 88%;
+    filter: drop-shadow(0 6px 6px #10090699);
+}
+
+.labo-scene[data-etat="incantation"] .labo-egeor,
+.labo-scene[data-etat="reussi"] .labo-egeor,
+.labo-scene[data-etat="echec"][data-element="terre"]:not([data-egeor-assis]) .labo-egeor {
+    background-position: center center;
+}
+
+.labo-scene[data-etat="incantation"] .labo-egeor {
+    animation: labo-geste 680ms ease-out both;
+}
+
+.labo-scene[data-etat="echec"][data-element="feu"] .labo-egeor {
+    background-position: right center;
+    animation: labo-sursaut 420ms ease-out both;
+}
+
+.labo-scene[data-etat="echec"]:is([data-element="eau"], [data-element="glace"], [data-egeor-assis]) .labo-egeor,
+.labo-scene[data-etat="reussi"][data-egeor-frissonne] .labo-egeor {
+    background: var(--illustration-reaction) center / 100% 100% no-repeat;
+}
+
+.labo-scene[data-etat="echec"][data-element="eau"] .labo-egeor {
+    animation: labo-echec-eau 750ms ease-out both;
+}
+
+.labo-scene[data-etat="echec"][data-element="glace"] .labo-egeor,
+.labo-scene[data-etat="reussi"][data-egeor-frissonne] .labo-egeor {
+    animation: labo-frisson 150ms ease-in-out 5 both;
+}
+
+.labo-scene[data-etat="echec"][data-element="air"] .labo-egeor {
+    background: var(--illustration-reaction) left center / 200% 100% no-repeat;
+    animation: labo-rafale-egeor 700ms ease-out both;
+}
+
+.labo-scene[data-etat="echec"][data-element="air"] .labo-egeor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--illustration-reaction) right center / 200% 100% no-repeat;
+    transform-origin: 47% 13%;
+    animation: labo-chapeau-envole 880ms ease-in-out both;
+}
+
+.labo-trainee {
+    position: absolute;
+    z-index: 2;
+    width: 20%;
+    aspect-ratio: 1;
+    border: 3px solid transparent;
+    border-right-color: #ffd285;
+    border-top-color: #ffc96690;
+    border-radius: 50%;
+    top: 16%;
+    left: 49%;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px #f4a949);
+}
+
+.labo-scene[data-etat="incantation"]:not([data-animation="initiation"]) .labo-trainee {
+    animation: labo-trace 680ms ease-out both;
+}
+
+.labo-scene[data-animation="initiation"] {
+    --pointe-baguette-x: 49.7%;
+    --pointe-baguette-y: 29.2%;
+}
+
+.labo-initiation-flamme,
+.labo-initiation-eau,
+.labo-initiation-air {
+    position: absolute;
+    z-index: 2;
+    left: var(--pointe-baguette-x);
+    top: var(--pointe-baguette-y);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="feu"] .labo-initiation-flamme,
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="eau"] .labo-initiation-eau,
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="air"] .labo-initiation-air {
+    visibility: visible;
+}
+
+.labo-initiation-flamme {
+    width: 7.3%;
+    aspect-ratio: 97 / 192;
+    translate: -55% -98%;
+    transform-origin: 55% 98%;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="feu"] .labo-initiation-flamme {
+    background: url('../Images/labo-flamme-initiation.webp') center / contain no-repeat;
+    animation: labo-initiation-fondu 1500ms linear both,
+        labo-initiation-flamme-danse 440ms 120ms ease-in-out 3 alternate both;
+}
+
+@keyframes labo-initiation-fondu {
+    0%, 100% { opacity: 0; }
+    12%, 78% { opacity: 1; }
+}
+
+@keyframes labo-initiation-flamme-danse {
+    from { transform: rotate(-6deg) scale(0.94, 1); }
+    to { transform: rotate(7deg) scale(1.05, 0.9); }
+}
+
+.labo-initiation-eau {
+    width: 23%;
+    height: 64%;
+    translate: -1% -1%;
+    fill: none;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 2px #122e36a6);
+}
+
+.labo-initiation-jet {
+    stroke: #70b6cc;
+    stroke-width: 5.3;
+    stroke-dasharray: 1;
+}
+
+.labo-initiation-reflets {
+    stroke: #e5fafc;
+    stroke-width: 1.8;
+    stroke-dasharray: 0.045 0.028;
+}
+
+.labo-initiation-eclaboussure {
+    opacity: 0.65;
+    stroke: #a4d5e0;
+    stroke-width: 1.5;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="eau"] .labo-initiation-eau {
+    animation: labo-initiation-fondu 1500ms linear both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="eau"] .labo-initiation-jet {
+    animation: labo-initiation-eau-jaillit 340ms ease-in both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="eau"] .labo-initiation-reflets {
+    animation: labo-initiation-reflets-eau 195ms 340ms linear 6 both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="eau"] .labo-initiation-eclaboussure {
+    animation: labo-initiation-fondu 280ms 340ms ease-out 4 both;
+}
+
+@keyframes labo-initiation-eau-jaillit {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes labo-initiation-reflets-eau {
+    from { opacity: 0; stroke-dashoffset: 0.073; }
+    25% { opacity: 0.9; }
+    to { opacity: 0.9; stroke-dashoffset: 0; }
+}
+
+.labo-initiation-air {
+    width: 23%;
+    translate: -43% -50%;
+    fill: none;
+    stroke: #d7ecdf;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px #a0bbad80);
+}
+
+.labo-initiation-air path {
+    --derive-x: -12%;
+    --derive-y: -7%;
+    --delai: 0ms;
+    opacity: 0.55;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.labo-initiation-air path:nth-child(2) { --derive-x: 8%; --derive-y: -19%; --delai: 90ms; }
+.labo-initiation-air path:nth-child(3) { --derive-x: 15%; --derive-y: 8%; --delai: 170ms; }
+.labo-initiation-air path:nth-child(4) { --derive-x: -5%; --derive-y: 16%; --delai: 70ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="air"] .labo-initiation-air path {
+    animation: labo-initiation-air-se-disperse 1100ms var(--delai) ease-out both;
+}
+
+@keyframes labo-initiation-air-se-disperse {
+    from { opacity: 0; transform: scale(0.65); }
+    28% { opacity: 0.8; }
+    to { opacity: 0; transform: translate(var(--derive-x), var(--derive-y)) scale(1.12); }
+}
+
+.labo-sort-feu {
+    position: absolute;
+    z-index: 2;
+    width: 39%;
+    aspect-ratio: 1;
+    top: 9%;
+    right: 3%;
+    mix-blend-mode: screen;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="boule-feu"] .labo-sort-feu {
+    opacity: 1;
+    visibility: visible;
+    animation: labo-orbe-formee 900ms ease-out both;
+}
+
+.labo-orbe {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+    mix-blend-mode: screen;
+    transform-origin: 50% 56%;
+}
+
+.labo-braise {
+    position: absolute;
+    z-index: 1;
+    left: var(--depart-x);
+    top: var(--depart-y);
+    width: clamp(2px, 0.45vw, 4px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffe2a0;
+    box-shadow: 0 0 5px 1px #ff8a32;
+    opacity: 0;
+}
+
+.labo-braise:nth-of-type(1) { --depart-x: 32%; --depart-y: 48%; --derive: -1rem; --duree: 2.4s; --delai: 0ms; }
+.labo-braise:nth-of-type(2) { --depart-x: 63%; --depart-y: 43%; --derive: 1.05rem; --duree: 2.15s; --delai: 460ms; }
+.labo-braise:nth-of-type(3) { --depart-x: 42%; --depart-y: 33%; --derive: -0.5rem; --duree: 2.8s; --delai: 800ms; }
+.labo-braise:nth-of-type(4) { --depart-x: 70%; --depart-y: 54%; --derive: 0.6rem; --duree: 2.65s; --delai: 1220ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="boule-feu"] .labo-orbe {
+    animation: labo-feu-ondule 2.2s 900ms ease-in-out infinite;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="boule-feu"] .labo-braise {
+    animation: labo-braise-montante var(--duree) calc(850ms + var(--delai)) ease-out infinite;
+}
+
+.labo-fontaine {
+    --labo-eau-peinte: url('../Images/labo-fontaine.webp');
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: 11%;
+    width: 40%;
+    height: 63%;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="fontaine"] .labo-fontaine {
+    visibility: visible;
+    animation: labo-fontaine-formee 780ms ease-out both;
+    transform-origin: 50% 94%;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="fontaine"] .labo-fontaine::after {
+    content: '';
+    position: absolute;
+    left: 45%;
+    bottom: 6.5%;
+    width: 10%;
+    height: 81%;
+    /* Prélever le filet peint au-dessus du bec, puis le fondre dans l’eau. */
+    background: var(--labo-eau-peinte) 49.48% 21.73% / 2307.69% 348.84% no-repeat;
+    clip-path: polygon(37% 0, 66% 0, 73% 9%, 69% 21%, 72% 34%, 70% 44%, 74% 57%,
+        71% 72%, 72% 89%, 73% 100%, 36% 100%, 35% 88%, 33% 76%, 33% 61%, 35% 47%,
+        33% 35%, 33% 22%, 30% 9%);
+    mask-image: linear-gradient(transparent, #000 5% 92%, transparent);
+    transform-origin: 50% 100%;
+    animation: labo-filet-eau-vivant 1150ms ease-in-out infinite alternate;
+}
+
+.labo-vasque-eau {
+    position: absolute;
+    inset: auto 4% 1%;
+    height: 14%;
+    overflow: hidden;
+    border: 1px solid #234f52;
+    border-radius: 48% 52% 47% 53% / 52% 47% 53% 48%;
+    background-color: #3a7776;
+    box-shadow: 0 3px 4px #17292394;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="fontaine"] .labo-vasque-eau {
+    background: #3a7776 var(--labo-eau-peinte) 50% 47% / 167% 845% no-repeat;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="fontaine"] .labo-vasque-eau::after {
+    content: '';
+    position: absolute;
+    inset: 0 40%;
+    /* Remplacer le bec central de l’illustration par un prélèvement d’eau. */
+    background: var(--labo-eau-peinte) 38% 47% / 984% 845% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+}
+
+.labo-arc-eau {
+    position: absolute;
+    top: 14%;
+    left: 8%;
+    width: 43%;
+    height: 74%;
+    border: 3px solid transparent;
+    border-top-color: #c1e1d6;
+    border-left-color: #70aeb3;
+    border-radius: 88% 5% 0 0;
+    filter: drop-shadow(1px 1px 0 #205d69bd);
+}
+
+.labo-arc-eau-droite {
+    left: 49%;
+    border-left-color: transparent;
+    border-right-color: #70aeb3;
+    border-radius: 5% 88% 0 0;
+}
+
+.labo-goutte-eau {
+    position: absolute;
+    top: 20%;
+    left: var(--place);
+    width: clamp(2px, 3%, 8px);
+    aspect-ratio: 1 / 1.6;
+    border-radius: 45% 45% 60% 60%;
+    background: linear-gradient(135deg, #dcece0, #6cadae);
+    opacity: 0;
+}
+
+.labo-goutte-eau:nth-child(4) { --place: 28%; --ecart: -220%; --attente: 0ms; }
+.labo-goutte-eau:nth-child(5) { --place: 64%; --ecart: 220%; --attente: 270ms; }
+.labo-goutte-eau:nth-child(6) { --place: 38%; --ecart: -168%; --attente: 530ms; }
+.labo-goutte-eau:nth-child(7) { --place: 57%; --ecart: 180%; --attente: 820ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="fontaine"] .labo-goutte-eau {
+    animation: labo-goutte-retombe 1.2s var(--attente) ease-in infinite;
+}
+
+@keyframes labo-fontaine-formee {
+    from { opacity: 0; transform: scale(0.7, 0.08); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes labo-filet-eau-vivant {
+    from { transform: scaleX(0.9) skewX(-0.25deg); }
+    to { transform: scaleX(1.05) skewX(0.3deg); }
+}
+
+@keyframes labo-goutte-retombe {
+    0% { opacity: 0; top: 18%; transform: translateX(0) scale(0.65); }
+    18% { opacity: 0.95; }
+    90%, 100% { opacity: 0; top: 88%; transform: translateX(var(--ecart)) scale(0.55); }
+}
+
+.labo-tourbillon {
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: 13%;
+    width: 43%;
+    aspect-ratio: 2.15;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tourbillon-aquatique"] .labo-tourbillon {
+    visibility: visible;
+    animation: labo-tourbillon-forme 750ms ease-out both;
+}
+
+.labo-tourbillon-disque {
+    position: absolute;
+    inset: 50% 0 auto;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #24665f;
+    mask-image: radial-gradient(ellipse closest-side, #000 84%, transparent 100%);
+    transform: translateY(-50%) scaleY(0.46);
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tourbillon-aquatique"] .labo-tourbillon-disque {
+    background: #24665f url('../Images/labo-tourbillon.webp') center / 105% 212% no-repeat;
+}
+
+.labo-tourbillon-courant {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: conic-gradient(from 25deg, #ddf4e535, transparent 20%, #85c9b23a 39%,
+        transparent 59%, #d7efdf3b 79%, transparent 95%, #ddf4e535);
+}
+
+.labo-tourbillon-courant::before,
+.labo-tourbillon-courant::after {
+    content: '';
+    position: absolute;
+    border: 2px solid transparent;
+    border-radius: 48% 52% 47% 53%;
+    inset: 6% 14% 12% 4%;
+    border-right-color: #e4f4cfaf;
+    border-top-color: #96c9b5b3;
+    transform: rotate(27deg);
+}
+
+.labo-tourbillon-courant::after {
+    inset: 22% 14% 16% 28%;
+    border-width: 1px;
+    border-color: transparent #9fc5b2c9 #ddeed29e transparent;
+    transform: rotate(-23deg);
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tourbillon-aquatique"] .labo-tourbillon-courant {
+    animation: labo-eau-tourne 2.45s linear infinite;
+}
+
+@keyframes labo-tourbillon-forme {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes labo-eau-tourne {
+    to { transform: rotate(360deg); }
+}
+
+.labo-bourrasque {
+    position: absolute;
+    z-index: 2;
+    top: 24%;
+    right: 0;
+    left: 44%;
+    height: 36%;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="bourrasque"] .labo-bourrasque {
+    visibility: visible;
+}
+
+.labo-filet-vent,
+.labo-feuille-vent {
+    position: absolute;
+    top: var(--haut);
+    opacity: 0;
+}
+
+.labo-filet-vent {
+    left: 0;
+    width: 59%;
+    height: clamp(5px, 13%, 18px);
+    border-top: 2px solid #d5faff;
+    border-radius: 50% 65% 0 0;
+    background: linear-gradient(90deg, transparent, #b8e3f275 39%, #e1fbff77 73%, transparent);
+}
+
+.labo-filet-vent:nth-child(1) { --haut: 21%; --attente: 0ms; }
+.labo-filet-vent:nth-child(2) { --haut: 44%; --attente: 210ms; width: 68%; }
+.labo-filet-vent:nth-child(3) { --haut: 63%; --attente: 390ms; width: 51%; }
+
+.labo-feuille-vent {
+    left: var(--depart);
+    width: clamp(6px, 8%, 20px);
+    aspect-ratio: 1.65;
+    border: 1px solid #713a23b3;
+    border-radius: 90% 5% 90% 9%;
+    background: linear-gradient(155deg, #eac68c, var(--feuille) 49%, #6f432f 51%, var(--feuille) 59%);
+}
+
+.labo-feuille-vent:nth-child(4) { --haut: 24%; --depart: 17%; --attente: 80ms; --feuille: #cb8342; }
+.labo-feuille-vent:nth-child(5) { --haut: 49%; --depart: 38%; --attente: 230ms; --feuille: #a0aa54; }
+.labo-feuille-vent:nth-child(6) { --haut: 64%; --depart: 55%; --attente: 365ms; --feuille: #b96539; }
+.labo-feuille-vent:nth-child(7) { --haut: 33%; --depart: 75%; --attente: 480ms; --feuille: #dcc075; }
+
+.labo-scene[data-etat="reussi"][data-animation="bourrasque"] .labo-filet-vent {
+    animation: labo-vent-projete 1350ms var(--attente) ease-out both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="bourrasque"] .labo-feuille-vent {
+    animation: labo-feuille-emportee 1290ms var(--attente) ease-out both;
+}
+
+@keyframes labo-vent-projete {
+    0% { opacity: 0; transform: translateX(-45%) scaleX(0.3); }
+    35% { opacity: 0.83; transform: translateX(24%) scaleX(0.95); }
+    100% { opacity: 0; transform: translateX(155%) scaleX(1.05); }
+}
+
+@keyframes labo-feuille-emportee {
+    0% { opacity: 0; left: calc(var(--depart) - 18%); transform: rotate(-15deg); }
+    28% { opacity: 1; }
+    48% { transform: translateY(-75%) rotate(98deg); }
+    100% { opacity: 0; left: 105%; transform: translateY(60%) rotate(210deg); }
+}
+
+.labo-mur-invoque {
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: -3%;
+    width: 48%;
+    aspect-ratio: 1;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-mur-invoque img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 5px #0f172299);
+}
+
+.labo-mur-de-glace {
+    --delai-mur: 340ms;
+}
+
+.labo-eau-a-geler {
+    position: absolute;
+    bottom: 17%;
+    left: 10%;
+    width: 80%;
+    height: 14%;
+    border-radius: 51% 47% 54% 46%;
+    background: radial-gradient(ellipse at 42% 34%, #b4eff2, #409eac 58%, #2a6875);
+    opacity: 0;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="mur-de-pierres"] .labo-mur-de-pierres,
+.labo-scene[data-etat="reussi"][data-animation="mur-de-glace"] .labo-mur-de-glace {
+    visibility: visible;
+}
+
+.labo-scene[data-element="glace"] .labo-mur-de-glace {
+    --delai-mur: 0ms;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="mur-de-pierres"] .labo-mur-de-pierres img,
+.labo-scene[data-etat="reussi"][data-animation="mur-de-glace"] .labo-mur-de-glace img {
+    animation: labo-mur-se-dresse 870ms var(--delai-mur, 0ms) ease-out both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="mur-de-glace"][data-element="eau"] .labo-eau-a-geler {
+    animation: labo-eau-se-fige 820ms ease-out both;
+}
+
+@keyframes labo-mur-se-dresse {
+    from { clip-path: inset(100% 0 0); transform: translateY(5%); }
+    to { clip-path: inset(0); transform: none; }
+}
+
+@keyframes labo-eau-se-fige {
+    0% { opacity: 0; transform: scale(0.18); }
+    44% { opacity: 0.9; transform: none; }
+    100% { opacity: 0; transform: scale(0.96); }
+}
+
+.labo-monticule {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: 5%;
+    width: 43%;
+    aspect-ratio: 1;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="monticule-de-terre"] .labo-monticule {
+    visibility: visible;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="monticule-de-terre"] .labo-monticule::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../Images/labo-monticule-de-terre.webp') center / contain no-repeat;
+    filter: drop-shadow(0 4px 3px #20130e90);
+    transform-origin: 50% 81%;
+    animation: labo-monticule-se-forme 850ms ease-out both;
+}
+
+.labo-grain-monticule {
+    position: absolute;
+    width: var(--taille);
+    aspect-ratio: 1.15;
+    border-radius: 30% 46% 38% 50%;
+    background: linear-gradient(145deg, #eab572 7%, #b77941 55%, #60371d);
+    opacity: 0;
+}
+
+.labo-grain-monticule:nth-child(1) { --taille: 3%; --x: 41%; --y: 43%; --final-x: 16%; --final-y: 71%; --attente: 640ms; }
+.labo-grain-monticule:nth-child(2) { --taille: 2.4%; --x: 56%; --y: 45%; --final-x: 82%; --final-y: 73%; --attente: 710ms; }
+.labo-grain-monticule:nth-child(3) { --taille: 2%; --x: 37%; --y: 54%; --final-x: 27%; --final-y: 79%; --attente: 775ms; }
+.labo-grain-monticule:nth-child(4) { --taille: 3.2%; --x: 63%; --y: 58%; --final-x: 73%; --final-y: 80%; --attente: 840ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="monticule-de-terre"] .labo-grain-monticule {
+    animation: labo-grain-roule 510ms var(--attente) ease-in both;
+}
+
+@keyframes labo-monticule-se-forme {
+    0% { opacity: 0; transform: scale(0.7, 0.06); }
+    60% { opacity: 1; transform: scale(0.97, 1.03); }
+    100% { opacity: 1; transform: none; }
+}
+
+@keyframes labo-grain-roule {
+    0% { opacity: 0; left: var(--x); top: var(--y); transform: rotate(0); }
+    19% { opacity: 1; }
+    82% { opacity: 0.9; }
+    100% { opacity: 0; left: var(--final-x); top: var(--final-y); transform: rotate(280deg); }
+}
+
+.labo-eboulement {
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: 10%;
+    width: 43%;
+    height: 64%;
+    visibility: hidden;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px #1e110ca6);
+}
+
+.labo-rocher-source,
+.labo-fragment-roche {
+    position: absolute;
+    aspect-ratio: 175 / 153;
+    clip-path: polygon(2% 73%, 11% 44%, 29% 19%, 52% 2%, 76% 14%, 99% 39%,
+        90% 70%, 73% 98%, 53% 98%, 32% 83%);
+    --labo-eclat-position: 66.4% 73%;
+    --labo-eclat-zoom: 343% 392%;
+}
+
+.labo-fragment-roche:nth-child(odd) {
+    aspect-ratio: 1;
+    clip-path: polygon(5% 49%, 43% 5%, 82% 23%, 98% 62%, 75% 98%, 40% 90%, 15% 76%);
+    --labo-eclat-position: 61.1% 35.9%;
+    --labo-eclat-zoom: 429% 429%;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="roches-dechainees"] :is(.labo-rocher-source, .labo-fragment-roche),
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="terre"] .labo-rocher-source {
+    background: url('../Images/labo-roches-dechainees.webp')
+        var(--labo-eclat-position) / var(--labo-eclat-zoom) no-repeat;
+}
+
+.labo-rocher-source {
+    top: 5%;
+    left: 27%;
+    width: 47%;
+    opacity: 0;
+}
+
+.labo-rocher-source::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(48% 0, 52% 0, 56% 29%, 42% 52%, 60% 70%, 56% 100%,
+        51% 100%, 55% 72%, 38% 53%, 51% 27%);
+    background: #4a2d21;
+    opacity: 0;
+}
+
+.labo-fragment-roche {
+    bottom: var(--repos);
+    left: var(--place);
+    width: var(--taille);
+    transform: rotate(var(--angle));
+}
+
+.labo-fragment-roche:nth-child(2) { --place: 10%; --depart: 34%; --taille: 24%; --repos: 1%; --angle: -13deg; --attente: 0ms; }
+.labo-fragment-roche:nth-child(3) { --place: 31%; --depart: 42%; --taille: 28%; --repos: 4%; --angle: 10deg; --attente: 60ms; }
+.labo-fragment-roche:nth-child(4) { --place: 55%; --depart: 50%; --taille: 27%; --repos: 1%; --angle: -7deg; --attente: 95ms; }
+.labo-fragment-roche:nth-child(5) { --place: 72%; --depart: 55%; --taille: 17%; --repos: 1%; --angle: 21deg; --attente: 155ms; }
+.labo-fragment-roche:nth-child(6) { --place: 46%; --depart: 48%; --taille: 13%; --repos: 15%; --angle: -20deg; --attente: 210ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="roches-dechainees"] .labo-eboulement,
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="terre"] .labo-eboulement {
+    visibility: visible;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="initiation"][data-element="terre"] .labo-rocher-source {
+    top: auto;
+    bottom: -3%;
+    left: 22%;
+    width: 38%;
+    clip-path: polygon(2% 73%, 11% 44%, 29% 19%, 46% 5%, 61% 13%, 70% 15%,
+        77% 21%, 98% 40%, 90% 70%, 73% 98%, 53% 98%, 32% 83%);
+    opacity: 1;
+    animation: labo-initiation-rocher-tombe 930ms both;
+}
+
+@keyframes labo-initiation-rocher-tombe {
+    0% { opacity: 0; bottom: 69%; left: 6%; scale: 0.72; }
+    24% { opacity: 1; bottom: 64%; left: 13%; scale: 1; animation-timing-function: ease-in; }
+    78% { bottom: -3%; left: 22%; rotate: 4deg; }
+    87% { bottom: 1%; }
+    100% { bottom: -3%; left: 22%; rotate: 4deg; }
+}
+
+.labo-scene[data-etat="reussi"][data-animation="roches-dechainees"] .labo-rocher-source {
+    animation: labo-rocher-apparait 750ms ease-out both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="roches-dechainees"] .labo-rocher-source::after {
+    animation: labo-rocher-se-fend 320ms 350ms ease-out both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="roches-dechainees"] .labo-fragment-roche {
+    animation: labo-fragment-tombe 800ms calc(650ms + var(--attente)) both;
+}
+
+@keyframes labo-rocher-apparait {
+    0% { opacity: 0; transform: translateY(28%) scale(0.65); }
+    40% { opacity: 1; transform: none; }
+    87% { opacity: 1; transform: scale(1.02) rotate(-2deg); }
+    100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes labo-rocher-se-fend {
+    from { opacity: 0; clip-path: inset(0 0 100%); }
+    to { opacity: 0.9; }
+}
+
+@keyframes labo-fragment-tombe {
+    0% {
+        opacity: 0;
+        left: var(--depart);
+        bottom: 67%;
+        transform: rotate(-24deg) scale(0.68);
+        animation-timing-function: ease-in;
+    }
+    15% { opacity: 1; }
+    65% {
+        left: var(--place);
+        bottom: var(--repos);
+        transform: rotate(var(--angle));
+        animation-timing-function: ease-out;
+    }
+    82% { bottom: calc(var(--repos) + 7%); transform: rotate(calc(var(--angle) + 8deg)); }
+    100% { opacity: 1; bottom: var(--repos); transform: rotate(var(--angle)); }
+}
+
+.labo-cone-de-feu {
+    position: absolute;
+    z-index: 2;
+    top: 29.5%;
+    left: 54.5%;
+    width: 43.5%;
+    aspect-ratio: 2;
+    --depart-souffle: 33%;
+    transform: translateY(calc(-1 * var(--depart-souffle))) rotate(-7deg);
+    transform-origin: left var(--depart-souffle);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-jet-de-feu {
+    position: absolute;
+    inset: 0;
+    transform-origin: left var(--depart-souffle);
+    /* Prélever les flammes peintes, en suivant leur contour à la sortie de la gueule. */
+    clip-path: polygon(0 31%, 11% 33.5%, 20% 36%, 25% 35%, 30% 34%, 35% 33%, 43% 21%,
+        48% 0, 100% 0, 100% 100%, 32% 100%, 29% 77%, 22% 75%, 13% 76%,
+        10% 68%, 11% 62%, 16% 60%, 16% 54%, 12% 47%, 6% 40%, 0 35%);
+}
+
+.labo-braise-du-souffle {
+    position: absolute;
+    left: 0;
+    top: var(--depart-souffle);
+    width: 2%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffb84e;
+    opacity: 0;
+}
+
+.labo-braise-du-souffle:nth-child(2) { --fin-y: 8%; --attente: 190ms; }
+.labo-braise-du-souffle:nth-child(3) { --fin-y: 27%; --attente: 340ms; }
+.labo-braise-du-souffle:nth-child(4) { --fin-y: 74%; --attente: 490ms; }
+.labo-braise-du-souffle:nth-child(5) { --fin-y: 93%; --attente: 620ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="lance-flamme"] .labo-cone-de-feu {
+    visibility: visible;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="lance-flamme"] .labo-jet-de-feu {
+    background: url('../Images/labo-souffle-du-dragon.webp') 94.67% 58.19% / 200% 232.56% no-repeat;
+    animation: labo-souffle-se-deploie 1500ms both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="lance-flamme"] .labo-braise-du-souffle {
+    animation: labo-braise-projetee 705ms var(--attente) linear both;
+}
+
+@keyframes labo-souffle-se-deploie {
+    0% { opacity: 0; transform: scale(0.06, 0.14); }
+    18% { opacity: 1; transform: scale(0.97, 0.89) skewY(-2deg); }
+    36% { transform: scale(1, 1.02) skewY(1deg); }
+    54% { transform: scale(0.96, 0.92) skewY(-2deg); }
+    73% { opacity: 1; transform: scale(1, 0.99) skewY(1deg); }
+    100% { opacity: 0; transform: scale(1.02, 0.58); }
+}
+
+@keyframes labo-braise-projetee {
+    0% { opacity: 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; left: 99%; top: var(--fin-y); transform: scale(0.3); }
+}
+
+.labo-tornade {
+    position: absolute;
+    z-index: 2;
+    right: 4%;
+    bottom: 8%;
+    width: 49%;
+    height: 72%;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: 50% 98%;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tornade"] .labo-tornade {
+    visibility: visible;
+    background: url('../Images/labo-tornade.webp') center bottom / auto 100% no-repeat;
+    animation: labo-tornade-se-forme 2100ms ease-out both;
+}
+
+.labo-feuille-tornade {
+    position: absolute;
+    top: var(--niveau);
+    width: 4.5%;
+    aspect-ratio: 1.65;
+    border: 1px solid #5543279c;
+    border-radius: 90% 5% 90% 9%;
+    background: linear-gradient(155deg, #edcd93, var(--feuille) 49%, #6f432f 51%, var(--feuille) 59%);
+    opacity: 0;
+}
+
+.labo-feuille-tornade:nth-child(1) { --niveau: 25%; --orbite: 34%; --attente: 450ms; --feuille: #cb8342; }
+.labo-feuille-tornade:nth-child(2) { --niveau: 46%; --orbite: 26%; --attente: 640ms; --feuille: #a0aa54; }
+.labo-feuille-tornade:nth-child(3) { --niveau: 68%; --orbite: 16%; --attente: 830ms; --feuille: #b96539; }
+
+.labo-scene[data-etat="reussi"][data-animation="tornade"] .labo-feuille-tornade {
+    animation: labo-feuille-en-orbite 675ms var(--attente) linear 2 both;
+}
+
+@keyframes labo-tornade-se-forme {
+    0% { opacity: 0; transform: scale(0.35, 0.22) rotate(-5deg); }
+    26% { opacity: 1; transform: scale(0.94, 1) rotate(3deg); }
+    48% { transform: scale(1.05, 0.98) rotate(-2.5deg); }
+    72% { transform: scale(0.95, 1) rotate(1.8deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes labo-feuille-en-orbite {
+    0%, 100% { left: calc(50% - var(--orbite)); transform: translate(-50%, -40%) rotate(-24deg); opacity: 0; }
+    25% { left: 50%; transform: translate(-50%, -230%) rotate(18deg) scale(0.7); opacity: 0.32; }
+    50% { left: calc(50% + var(--orbite)); transform: translate(-50%, -15%) rotate(70deg); opacity: 0.78; }
+    75% { left: 50%; transform: translate(-50%, 180%) rotate(150deg) scale(1.14); opacity: 1; }
+}
+
+.labo-meteore {
+    --duree-chute: 950ms;
+    --delai-impact: calc(var(--duree-chute) * 0.86);
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: 12%;
+    width: 31%;
+    aspect-ratio: 1;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="meteore"] .labo-meteore {
+    visibility: visible;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="meteore"] .labo-meteore::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../Images/labo-meteore.webp') center / contain no-repeat;
+    animation: labo-meteore-chute var(--duree-chute) cubic-bezier(0.52, 0.05, 0.78, 0.55) both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="meteore"] .labo-meteore::after {
+    content: '';
+    position: absolute;
+    left: 44%;
+    bottom: 7%;
+    width: 44%;
+    height: 12%;
+    border: 2px solid #d5a467bf;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0.25rem #87552a8c;
+    opacity: 0;
+    animation: labo-meteore-impact 650ms var(--delai-impact) ease-out both;
+}
+
+.labo-eclat-meteore {
+    position: absolute;
+    z-index: 1;
+    left: 66%;
+    bottom: 13%;
+    width: 49%;
+    aspect-ratio: 1.65;
+    transform: translate(-50%, 50%);
+}
+
+.labo-scene[data-etat="reussi"][data-animation="meteore"] .labo-eclat-meteore::before {
+    content: '';
+    position: absolute;
+    inset: 3%;
+    background: radial-gradient(ellipse, #fff4bf 6%, #fbb052 23%, #c7652b8a 46%, transparent 70%);
+    opacity: 0;
+    animation: labo-etincelle 310ms var(--delai-impact) ease-out both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="meteore"] .labo-eclat-meteore::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: clamp(0.52rem, 1.2vw, 0.88rem);
+    box-shadow: -1.05em -0.5em #ef8641, -0.62em -0.91em #ffdd88, 0.1em -1.1em #ffecad,
+        0.72em -0.77em #ffb059, 1.03em -0.42em #fce38c;
+    opacity: 0;
+    animation: labo-meteore-etincelles 520ms var(--delai-impact) ease-out both;
+}
+
+@keyframes labo-meteore-chute {
+    0% { opacity: 0; transform: translate(-135%, -265%) scale(0.65); }
+    14% { opacity: 1; }
+    86% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(3%, 4%) scale(0.92); }
+}
+
+@keyframes labo-meteore-impact {
+    0% { opacity: 0; transform: scale(0.25, 0.6); }
+    24% { opacity: 0.85; }
+    100% { opacity: 0; transform: scale(2.2, 1.35); }
+}
+
+@keyframes labo-meteore-etincelles {
+    0% { opacity: 0; transform: scale(0.25); }
+    24% { opacity: 0.95; }
+    100% { opacity: 0; transform: translateY(-0.2em) scale(1.7); }
+}
+
+.labo-coulee-lave {
+    --largeur-coulee: 51%;
+    position: absolute;
+    z-index: 0;
+    top: 76%;
+    inset-inline: 0;
+    transform: translateY(-50%);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-coulee-lave img {
+    display: block;
+    width: var(--largeur-coulee);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 4px 4px #19140fb0);
+}
+
+.labo-scene[data-etat="reussi"][data-animation="lave-torrentielle"] .labo-coulee-lave {
+    visibility: visible;
+    animation: labo-coulee-traverse 1550ms linear both;
+}
+
+@keyframes labo-coulee-traverse {
+    from { transform: translate(calc(-51% - var(--largeur-coulee) / 2), -50%); }
+    to { transform: translate(calc(51% + var(--largeur-coulee) / 2), -50%); }
+}
+
+.labo-pluie-flammeches,
+.labo-noeud-vents {
+    position: absolute;
+    z-index: 2;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-pluie-flammeches {
+    inset: 22% 4% 10% auto;
+    width: 49%;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="pluie-de-flammeches"] .labo-pluie-flammeches,
+.labo-scene[data-etat="reussi"][data-animation="noeud-des-vents"] .labo-noeud-vents {
+    visibility: visible;
+}
+
+.labo-flammeche {
+    --inclinaison: -18deg;
+    position: absolute;
+    width: var(--taille);
+    aspect-ratio: 11 / 20;
+    opacity: 0;
+    translate: -50% -50%;
+}
+
+.labo-flammeche:nth-child(1) { --taille: 7.5%; --sol-x: -6%; --sol-y: 91%; --attente: 0ms; --inclinaison: 23deg; }
+.labo-flammeche:nth-child(2) { --taille: 5.5%; --sol-x: 32%; --sol-y: 103%; --attente: 65ms; }
+.labo-flammeche:nth-child(3) { --taille: 7%; --sol-x: 58%; --sol-y: 92%; --attente: 125ms; }
+.labo-flammeche:nth-child(4) { --taille: 5%; --sol-x: 77%; --sol-y: 87%; --attente: 170ms; }
+.labo-flammeche:nth-child(5) { --taille: 8%; --sol-x: 92%; --sol-y: 98%; --attente: 215ms; }
+.labo-flammeche:nth-child(6) { --taille: 6%; --sol-x: 70%; --sol-y: 105%; --attente: 260ms; }
+.labo-flammeche:nth-child(7) { --taille: 5.5%; --sol-x: 13%; --sol-y: 97%; --attente: 300ms; --inclinaison: 17deg; }
+.labo-flammeche:nth-child(8) { --taille: 7.5%; --sol-x: 44%; --sol-y: 93%; --attente: 345ms; }
+.labo-flammeche:nth-child(9) { --taille: 5%; --sol-x: 7%; --sol-y: 86%; --attente: 395ms; --inclinaison: 27deg; }
+.labo-flammeche:nth-child(10) { --taille: 6%; --sol-x: 24%; --sol-y: 90%; --attente: 440ms; --inclinaison: 11deg; }
+.labo-flammeche:nth-child(11) { --taille: 6.5%; --sol-x: 56%; --sol-y: 102%; --attente: 480ms; }
+.labo-flammeche:nth-child(12) { --taille: 5.5%; --sol-x: 86%; --sol-y: 92%; --attente: 525ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="pluie-de-flammeches"] .labo-flammeche {
+    background: url('../Images/labo-pluie-de-flammeches.webp') 13.2% 87.6% / 580% 322% no-repeat;
+    animation: labo-flammeche-dispersee 1350ms var(--attente) ease-out both,
+        labo-flammeche-retombe 1350ms var(--attente) cubic-bezier(0.58, 0.04, 0.86, 0.43) both;
+}
+
+@keyframes labo-flammeche-dispersee {
+    0% { opacity: 0; left: 27%; transform: rotate(var(--inclinaison)) scale(0.35); }
+    14% { opacity: 1; }
+    39% { transform: rotate(calc(var(--inclinaison) * 1.25)) scale(1); }
+    85% { opacity: 0.88; left: var(--sol-x); transform: rotate(0) scale(0.85); }
+    100% { opacity: 0; left: var(--sol-x); transform: rotate(6deg) scale(0.45); }
+}
+
+@keyframes labo-flammeche-retombe {
+    0% { top: 11%; }
+    85%, 100% { top: var(--sol-y); }
+}
+
+.labo-noeud-vents {
+    top: 27%;
+    right: 7%;
+    width: 43%;
+    aspect-ratio: 1;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="noeud-des-vents"] .labo-noeud-vents::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../Images/labo-noeud-des-vents.webp') center / contain no-repeat;
+    animation: labo-noeud-se-forme 1350ms 540ms ease-out both;
+}
+
+.labo-courant-noeud {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 58%;
+    height: 15%;
+    border-top: 2px solid #e1efc9c4;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 5%, #c1e6e353, transparent 70%);
+    opacity: 0;
+}
+
+.labo-courant-noeud:nth-child(1) { --depart-x: -148%; --depart-y: -60%; --angle: 5deg; --attente: 0ms; }
+.labo-courant-noeud:nth-child(2) { --depart-x: 63%; --depart-y: -72%; --angle: -12deg; --attente: 115ms; }
+.labo-courant-noeud:nth-child(3) { --depart-x: -106%; --depart-y: -230%; --angle: 43deg; --attente: 200ms; }
+.labo-courant-noeud:nth-child(4) { --depart-x: 43%; --depart-y: 112%; --angle: 37deg; --attente: 310ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="noeud-des-vents"] .labo-courant-noeud {
+    animation: labo-vent-converge 850ms var(--attente) ease-in-out both;
+}
+
+@keyframes labo-vent-converge {
+    0% { opacity: 0; transform: translate(var(--depart-x), var(--depart-y)) rotate(var(--angle)); }
+    27% { opacity: 0.85; }
+    76% { opacity: 0.72; }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) scale(0.25); }
+}
+
+@keyframes labo-noeud-se-forme {
+    0% { opacity: 0; transform: scale(0.2) rotate(-8deg); }
+    42% { opacity: 1; transform: scale(1.05) rotate(4deg); }
+    100% { opacity: 1; transform: none; }
+}
+
+.labo-tempete-neige {
+    --labo-neige-peinte: url('../Images/labo-tempete-neige-trainees.webp');
+    --depart-maxima: 210ms;
+    --intervalle-rafales: 820ms;
+    --duree-rafale-forte: 2250ms;
+    --duree-rafale-intermediaire: 2800ms;
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-tempete-neige {
+    visibility: visible;
+}
+
+.labo-rafale-neige {
+    position: absolute;
+    opacity: 0;
+}
+
+.labo-rafale-neige-legere {
+    --densite: 0.52;
+    top: 24%;
+    left: 0;
+    width: 103%;
+    height: 54%;
+}
+
+.labo-rafales-intermediaires,
+.labo-rafales-maxima,
+.labo-flocons-tempete {
+    position: absolute;
+    inset: 0;
+}
+
+.labo-rafale-neige-intermediaire,
+.labo-rafale-neige-forte {
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+}
+
+.labo-rafale-neige-intermediaire {
+    --densite: 0.34;
+    --rang: 0;
+    top: -22%;
+    left: -42%;
+    width: 184%;
+    height: 144%;
+}
+
+.labo-rafale-neige-intermediaire:nth-child(2) { --rang: 2; --densite: 0.27; }
+.labo-rafale-neige-intermediaire:nth-child(3) { --rang: 4; --densite: 0.2; }
+
+.labo-rafale-neige-forte {
+    --densite: 0.82;
+    --rang: 0;
+    top: -8%;
+    left: -24%;
+    width: 148%;
+    height: 116%;
+}
+
+.labo-rafale-neige-forte:nth-child(2) { --rang: 1; }
+.labo-rafale-neige-forte:nth-child(3) { --rang: 2; }
+.labo-rafale-neige-forte:nth-child(4) { --rang: 3; }
+.labo-rafale-neige-forte:nth-child(5) { --rang: 4; --densite: 0.64; }
+.labo-rafale-neige-forte:nth-child(6) { --rang: 5; --densite: 0.41; top: -2%; height: 103%; }
+.labo-rafale-neige-forte:nth-child(7) { --rang: 6; --densite: 0.21; top: 6%; height: 87%; }
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-rafale-neige {
+    background: var(--labo-neige-peinte) center / 100% 185% no-repeat;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-rafale-neige-legere {
+    animation: labo-neige-traverse 1500ms linear both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-rafale-neige-intermediaire {
+    /* Les voiles plus larges partent un peu plus tôt pour passer entre deux rafales. */
+    --attente: calc(var(--depart-maxima) + var(--intervalle-rafales) * (var(--rang) + 0.5)
+        + (var(--duree-rafale-forte) - var(--duree-rafale-intermediaire)) / 2);
+    animation: labo-neige-maxima var(--duree-rafale-intermediaire) var(--attente) linear both;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-rafale-neige-forte {
+    animation: labo-neige-maxima var(--duree-rafale-forte)
+        calc(var(--depart-maxima) + var(--intervalle-rafales) * var(--rang)) linear both;
+}
+
+@keyframes labo-neige-traverse {
+    0% { opacity: 0; transform: translateX(-99%); }
+    28%, 65% { opacity: var(--densite); }
+    100% { opacity: 0; transform: translateX(106%); }
+}
+
+@keyframes labo-neige-maxima {
+    0% { opacity: 0; transform: translateX(-99%); }
+    43%, 65% { opacity: var(--densite); }
+    100% { opacity: 0; transform: translateX(99%); }
+}
+
+.labo-flocon-tempete {
+    position: absolute;
+    top: var(--hauteur);
+    width: var(--taille);
+    aspect-ratio: 1.4;
+    border-radius: 60% 48% 50% 40%;
+    background: #e7f7ff;
+    box-shadow: -0.55rem 0 0.32rem #d3effc96;
+    opacity: 0;
+}
+
+.labo-flocon-tempete:nth-child(1) { --hauteur: 8%; --taille: 1.6%; --attente: 475ms; }
+.labo-flocon-tempete:nth-child(2) { --hauteur: 24%; --taille: 1%; --attente: 605ms; }
+.labo-flocon-tempete:nth-child(3) { --hauteur: 42%; --taille: 2%; --attente: 795ms; }
+.labo-flocon-tempete:nth-child(4) { --hauteur: 60%; --taille: 1.4%; --attente: 680ms; }
+.labo-flocon-tempete:nth-child(5) { --hauteur: 76%; --taille: 1.8%; --attente: 940ms; }
+.labo-flocon-tempete:nth-child(6) { --hauteur: 91%; --taille: 1.2%; --attente: 925ms; }
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-flocon-tempete {
+    animation: labo-flocon-emporte 690ms var(--attente) linear 9 both;
+}
+
+@keyframes labo-flocon-emporte {
+    0% { opacity: 0; left: -5%; transform: translateY(0); }
+    19%, 76% { opacity: 0.8; }
+    100% { opacity: 0; left: 106%; transform: translateY(1.6rem); }
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] {
+    isolation: isolate;
+}
+
+.labo-givre {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-givre {
+    visibility: visible;
+    background: inherit;
+    animation: labo-givre-s-installe 7100ms linear both;
+}
+
+.labo-givre::before,
+.labo-givre::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.labo-givre::before {
+    background: inherit;
+    filter: saturate(0.42) brightness(0.94);
+}
+
+.labo-givre::after {
+    background: radial-gradient(ellipse at 55% 106%, #b4e6f666, transparent 63%),
+        linear-gradient(180deg, #4a8ba34d, #8cbcc339 55%, #5da9cc50);
+    box-shadow: inset 0 0 1.55rem #d3f3ff7d;
+}
+
+.labo-cristaux-givre {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    visibility: hidden;
+    filter: drop-shadow(0 1px 2px #214962a6);
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-cristaux-givre {
+    visibility: visible;
+}
+
+.labo-cristal-givre {
+    --flocon: url('../Images/labo-flocon-glace.webp');
+    --opacite: 0.78;
+    position: absolute;
+    width: max(5px, var(--taille));
+    aspect-ratio: 1;
+    top: var(--y);
+    left: var(--x);
+    transform: rotate(var(--angle, 0deg));
+    opacity: 0;
+}
+
+.labo-scene[data-etat="reussi"][data-animation="tempete-de-neige"] .labo-cristal-givre {
+    background: var(--flocon) center / contain no-repeat;
+    opacity: var(--opacite);
+    animation: labo-cristal-se-depose 620ms var(--attente) ease-out both;
+}
+
+.labo-cristal-givre:nth-child(3n),
+.labo-cristal-givre:nth-child(5n + 1) {
+    --flocon: url('../Images/labo-flocon-neige.webp');
+    --opacite: 0.65;
+}
+
+.labo-cristal-givre:nth-child(1) { --x: 4%; --y: 61%; --taille: 2.2%; --angle: 17deg; --attente: 4550ms; }
+.labo-cristal-givre:nth-child(2) { --x: 7%; --y: 22%; --taille: 3.2%; --angle: -11deg; --attente: 5650ms; }
+.labo-cristal-givre:nth-child(3) { --x: 10%; --y: 73%; --taille: 2.2%; --attente: 5010ms; }
+.labo-cristal-givre:nth-child(4) { --x: 12%; --y: 88%; --taille: 4.6%; --angle: 14deg; --attente: 5950ms; }
+.labo-cristal-givre:nth-child(5) { --x: 23%; --y: 87%; --taille: 2.6%; --angle: -17deg; --attente: 5280ms; }
+.labo-cristal-givre:nth-child(6) { --x: 35%; --y: 94%; --taille: 1.5%; --attente: 6100ms; }
+.labo-cristal-givre:nth-child(7) { --x: 44%; --y: 82%; --taille: 3.4%; --angle: 25deg; --attente: 5500ms; }
+.labo-cristal-givre:nth-child(8) { --x: 51%; --y: 91%; --taille: 5%; --angle: -15deg; --attente: 6240ms; }
+.labo-cristal-givre:nth-child(9) { --x: 53%; --y: 22%; --taille: 2.2%; --attente: 6170ms; }
+.labo-cristal-givre:nth-child(10) { --x: 62%; --y: 85%; --taille: 3.1%; --angle: 12deg; --attente: 5870ms; }
+.labo-cristal-givre:nth-child(11) { --x: 64%; --y: 60%; --taille: 1.6%; --angle: -9deg; --attente: 6560ms; }
+.labo-cristal-givre:nth-child(12) { --x: 70%; --y: 92%; --taille: 2.6%; --attente: 6750ms; }
+.labo-cristal-givre:nth-child(13) { --x: 73%; --y: 50%; --taille: 3.3%; --angle: -16deg; --attente: 6020ms; }
+.labo-cristal-givre:nth-child(14) { --x: 80%; --y: 78%; --taille: 7%; --angle: 23deg; --attente: 6940ms; }
+.labo-cristal-givre:nth-child(15) { --x: 83%; --y: 67%; --taille: 2.5%; --attente: 6650ms; }
+.labo-cristal-givre:nth-child(16) { --x: 88%; --y: 91%; --taille: 3.7%; --angle: 14deg; --attente: 7030ms; }
+.labo-cristal-givre:nth-child(17) { --x: 91%; --y: 29%; --taille: 2.8%; --angle: -14deg; --attente: 6850ms; }
+.labo-cristal-givre:nth-child(18) { --x: 93%; --y: 60%; --taille: 1.4%; --attente: 7110ms; }
+.labo-cristal-givre:nth-child(19) { --x: 94%; --y: 87%; --taille: 4.2%; --angle: -20deg; --attente: 7200ms; }
+.labo-cristal-givre:nth-child(20) { --x: 94%; --y: 44%; --taille: 3%; --angle: 11deg; --attente: 6980ms; }
+
+@keyframes labo-cristal-se-depose {
+    from { opacity: 0; }
+    to { opacity: var(--opacite); }
+}
+
+@keyframes labo-givre-s-installe {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.labo-rate {
+    position: absolute;
+    z-index: 3;
+    width: 32%;
+    aspect-ratio: 1;
+    top: 12%;
+    right: 9%;
+    pointer-events: none;
+    --poussiere: #dbb58a;
+    opacity: 0;
+}
+
+.labo-scene[data-element="feu"] .labo-rate {
+    --poussiere: #fca654;
+    right: 18%;
+}
+
+.labo-scene[data-element="eau"] .labo-rate { --poussiere: #9cddf4; }
+.labo-scene[data-element="air"] .labo-rate { --poussiere: #e3eee0; }
+.labo-scene[data-element="terre"] .labo-rate {
+    --poussiere: #d3a66d;
+    top: auto;
+    right: 22%;
+    bottom: 7%;
+    width: 22%;
+}
+.labo-scene[data-element="glace"] .labo-rate { --poussiere: #c1e9fa; }
+
+.labo-rate i {
+    position: absolute;
+    width: 32%;
+    aspect-ratio: 1;
+    top: 33%;
+    left: 33%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 36%, var(--poussiere), #5b453b 74%, #46393040);
+    transform: translate(var(--x), var(--y));
+    filter: blur(0.5px);
+}
+
+.labo-rate i:nth-child(1) { --x: -85%; --y: -30%; }
+.labo-rate i:nth-child(2) { --x: -20%; --y: -90%; }
+.labo-rate i:nth-child(3) { --x: 65%; --y: -45%; }
+.labo-rate i:nth-child(4) { --x: 82%; --y: 48%; }
+.labo-rate i:nth-child(5) { --x: -48%; --y: 64%; }
+
+.labo-scene[data-forme="mur"] .labo-rate i {
+    border-radius: 35%;
+}
+
+.labo-scene[data-element="eau"] .labo-rate i {
+    width: 16%;
+    border-radius: 45% 45% 60% 60%;
+    background: linear-gradient(135deg, #e0fcff, #419ebc);
+}
+
+.labo-scene[data-forme="cone"] .labo-rate {
+    transform: rotate(22deg) scaleX(1.25);
+}
+
+.labo-scene[data-etat="echec"] .labo-rate {
+    animation: labo-pouf 860ms ease-out both;
+}
+
+.labo-scene[data-element="feu"][data-etat="echec"] .labo-rate::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff4bc, #f49836 28%, #ba552c77 63%, transparent 71%);
+    animation: labo-etincelle 400ms ease-out both;
+}
+
+@keyframes labo-geste {
+    from { transform: rotate(-2deg); }
+    48% { transform: rotate(0.5deg); }
+    to { transform: none; }
+}
+
+@keyframes labo-trace {
+    from { opacity: 0; transform: scale(0.55) rotate(65deg); }
+    35% { opacity: 0.9; }
+    to { opacity: 0; transform: scale(1.2) rotate(-35deg); }
+}
+
+@keyframes labo-orbe-formee {
+    from { opacity: 0; transform: scale(0.15) rotate(-50deg); }
+    70% { opacity: 1; transform: scale(1.08) rotate(5deg); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes labo-feu-ondule {
+    0%, 100% { transform: none; }
+    34% { transform: rotate(4deg) scale(1.015, 0.98); }
+    68% { transform: rotate(-3deg) scale(0.99, 1.035); }
+}
+
+@keyframes labo-braise-montante {
+    0% { opacity: 0; transform: scale(0.6); }
+    17% { opacity: 0.88; }
+    75%, 100% { opacity: 0; transform: translate(var(--derive), -2.25rem) scale(0.35); }
+}
+
+@keyframes labo-pouf {
+    0% { opacity: 0; scale: 0.22; }
+    24% { opacity: 0.9; }
+    to { opacity: 0; scale: 1.9; }
+}
+
+@keyframes labo-etincelle {
+    0% { opacity: 0; scale: 0.65; }
+    30% { opacity: 0.9; }
+    to { opacity: 0; scale: 1.55; }
+}
+
+@keyframes labo-sursaut {
+    0% { transform: translate(-2%, -3%) rotate(-7deg); }
+    55% { transform: translate(-1%, 0) rotate(2deg); }
+    to { transform: none; }
+}
+
+@keyframes labo-echec-eau {
+    from { transform: translate(-2%, -3%) rotate(-7deg); }
+    32% { transform: scale(1.025, 0.96) rotate(3deg); }
+    62% { transform: rotate(-1.5deg); }
+    to { transform: none; }
+}
+
+@keyframes labo-rafale-egeor {
+    from { transform: none; }
+    35% { transform: translate(-3%, 0) rotate(-8deg); }
+    68% { transform: rotate(2deg); }
+    to { transform: none; }
+}
+
+@keyframes labo-chapeau-envole {
+    from { transform: none; }
+    29% { transform: translate(-19%, -13%) rotate(-32deg); }
+    70% { transform: translate(-57%, -21%) rotate(-105deg); }
+    to { transform: translate(-105%, -26%) rotate(-164deg); }
+}
+
+@keyframes labo-frisson {
+    0%, 100% { transform: none; }
+    27% { transform: translateX(-1.3%) rotate(-1.3deg); }
+    73% { transform: translateX(1.2%) rotate(1.4deg); }
+}
+
+.labo-resultat {
+    margin-top: 0.85rem;
+    padding: 0.55rem 0.8rem;
+    border-left: 3px solid #9a5b32;
+    background: #fff0ce;
+    overflow-wrap: anywhere;
+}
+
+.labo-suite {
+    margin-top: 0.7rem;
+    font-weight: 700;
+}
+
+.labo .labo-grimoire {
+    margin-top: 1.5rem;
+}
+
+.labo-grimoire-entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.labo-titre-rubrique {
+    margin-block: 0.95rem 0.35rem;
+    color: #512819;
+    font: 700 1.25rem/1.2 var(--titre);
+}
+
+.labo-bibliotheque,
+.labo-index-sorts {
+    display: grid;
+    gap: 0.45rem;
+    margin-block: 0.75rem;
+}
+
+.labo-famille-grimoire {
+    border: 1px solid #b98750;
+    border-radius: 0.25rem;
+    background: #fff0ce;
+}
+
+.labo-famille-grimoire > summary {
+    padding: 0.6rem 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.labo-titre-element {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    vertical-align: middle;
+}
+
+.labo-compte-element {
+    margin-left: 0.2rem;
+    color: #6a482f;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+
+.labo-pages-element {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.35rem, 0.9vw, 0.6rem);
+    margin: 0;
+    padding: 0 0.75rem 0.75rem;
+    list-style: none;
+}
+
+.labo-liste-runes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.5rem 1rem;
+    padding: 0 0.75rem 0.75rem;
+    list-style: none;
+}
+
+.labo-liste-runes li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.labo-liste-runes .labo-glyphe {
+    flex: 0 0 2.05rem;
+}
+
+.labo-definition-rune {
+    display: block;
+    color: #63432a;
+    font-size: 0.875rem;
+}
+
+.labo-portrait-sort {
+    width: 100%;
+}
+
+.labo-recette {
+    margin-block: 0.35rem;
+    font-weight: 700;
+}
+
+@media (max-width: 950px) {
+    .labo-etabli {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .labo-pages-element {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .labo-entete {
+        min-height: 9.5rem;
+        background-position: 70% center;
+    }
+
+    .labo-etabli {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .labo-phase {
+        width: min(100%, 14rem);
+    }
+
+    .labo-bouton {
+        justify-self: stretch;
+    }
+}
+
+@media (max-width: 540px) {
+    .labo-pages-element {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .labo-dialogue-decouverte:has(.labo-rune-debloquee) {
+        max-height: min(88dvh, 42rem);
+    }
+
+    .labo-fiche-decouverte {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: max-content;
+    }
+
+    .labo-dialogue-decouverte .labo-portrait-sort {
+        width: min(100%, 8.5rem);
+        max-width: none;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-laboratoire-runique.menu-responsive .menu-mobile-toggle {
+        display: flex;
+    }
+}
+
+@media (max-width: 380px) {
+    .page-laboratoire-runique.menu-responsive .logo span {
+        font-size: 21px;
+    }
+
+    .labo-pages-element {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .labo-portrait-sort {
+        max-width: 7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .labo-scene :is(.labo-egeor, .labo-trainee, .labo-sort-feu, .labo-orbe, .labo-braise,
+        .labo-initiation-flamme, .labo-initiation-eau, .labo-initiation-eau use, .labo-initiation-eclaboussure, .labo-initiation-air path,
+        .labo-fontaine, .labo-goutte-eau, .labo-tourbillon, .labo-tourbillon-courant,
+        .labo-filet-vent, .labo-feuille-vent, .labo-mur-invoque img, .labo-eau-a-geler,
+        .labo-grain-monticule, .labo-rocher-source, .labo-fragment-roche, .labo-jet-de-feu, .labo-braise-du-souffle,
+        .labo-tornade, .labo-feuille-tornade, .labo-coulee-lave, .labo-flammeche, .labo-courant-noeud,
+        .labo-givre, .labo-cristal-givre, .labo-rate),
+    .labo-scene .labo-fontaine::after,
+    .labo-scene .labo-monticule::before,
+    .labo-scene .labo-rocher-source::after,
+    .labo-scene .labo-meteore::before,
+    .labo-scene .labo-meteore::after,
+    .labo-scene .labo-eclat-meteore::before,
+    .labo-scene .labo-eclat-meteore::after,
+    .labo-scene .labo-noeud-vents::before,
+    .labo-scene .labo-egeor::after {
+        animation: none !important;
+    }
+
+    .labo-scene[data-etat="echec"][data-element="air"] .labo-egeor::after {
+        display: none;
+    }
+
+    .labo-scene[data-etat="reussi"][data-animation="bourrasque"] :is(.labo-filet-vent, .labo-feuille-vent) {
+        opacity: 0.78;
+    }
+
+    .labo-scene[data-element="feu"][data-etat="echec"] .labo-rate::before {
+        display: none;
+    }
+
+    .labo-scene[data-etat="reussi"][data-animation="pluie-de-flammeches"] .labo-pluie-flammeches {
+        background: url('../Images/labo-pluie-de-flammeches.webp') center / contain no-repeat;
+    }
+
+    .labo-tempete-neige {
+        display: none;
+    }
+
+    .labo-scene[data-etat="echec"] .labo-rate {
+        opacity: 0.65;
+    }
+}

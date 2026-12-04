@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Laboratoire runique | Académie d’Egéor</title>
+    <meta name="description" content="Compose des sorts de feu, d’eau, d’air et de terre avec les runes de l’Académie d’Egéor, puis inscris tes découvertes au grimoire.">
+    <link rel="canonical" href="https://nico-le-jongleur-de-feu.fr/laboratoire-runique.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/academie-egeor.css">
+    <link rel="stylesheet" href="css/cercle-runique.css">
+    <link rel="stylesheet" href="css/fiches-sorts.css">
+    <link rel="stylesheet" href="css/laboratoire-runique.css">
+    <script src="js/laboratoire-runique-data.js" defer></script>
+    <script src="js/cercle-runique.js" defer></script>
+    <script src="js/fiches-sorts.js" defer></script>
+    <script src="js/laboratoire-runique.js" defer></script>
+</head>
+<body class="page-laboratoire-runique menu-responsive">
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Images/logo.png" alt="Nico le Jongleur de Feu">
+                    <span>&nbsp;Nico le jongleur de feu</span>
+                </a>
+            </div>
+
+            <button class="menu-mobile-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="menu-principal">
+                <li class="menu-deroulant">
+                    <a href="spectacles.html">Spectacles</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Spectacles" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="spectacles.html">Tous les Spectacles</a></li>
+                        <li><a href="spectacle-signature.html">✨ Spectacle Signature</a></li>
+                        <li><a href="mage-de-feu.html">🪄 Egéor, le Sorcier de Feu</a></li>
+                        <li><a href="spectacle-halloween.html">🎃 Les Flammes de l'Enfer</a></li>
+                        <li><a href="spectacle-mariage-prestige.html">❤️‍🔥 Spectacle Mariage Prestige</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="prestations.html">Prestations</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Prestations" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="prestations.html">Toutes les prestations</a></li>
+                        <li><a href="Jonglage-feu.html">Jonglage de feu</a></li>
+                        <li><a href="decors-enflammes.html">Décors enflammés</a></li>
+                        <li><a href="artifices-pyrotechnie.html">Artifices et pyrotechnie</a></li>
+                        <li><a href="effets-de-feu.html">Effets de feu</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="evenements.html">Evénements</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Evénements" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="evenements.html">Tous les événements</a></li>
+                        <li><a href="animation-mariage.html">Mariage</a></li>
+                        <li><a href="fete-communale.html">Fête communale et fête de village</a></li>
+                        <li><a href="marche-noel.html">Marché de Noël</a></li>
+                        <li><a href="animation-halloween.html">Halloween</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="Jonglage-feu.html">Jonglage de feu</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Jonglage de feu" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="Jonglage-feu.html">Tous les agrès</a></li>
+                        <li><a href="Jonglage-feu.html#staff">Le bâton (staff)</a></li>
+                        <li><a href="Jonglage-feu.html#bolas">Les bolas (poï)</a></li>
+                        <li><a href="Jonglage-feu.html#massues">Les massues</a></li>
+                        <li><a href="Jonglage-feu.html#epees">Les épées</a></li>
+                        <li><a href="Jonglage-feu.html#dragon-staff">Le dragon-staff</a></li>
+                        <li><a href="Jonglage-feu.html#rope-dart">Le rope-dart</a></li>
+                        <li><a href="Jonglage-feu.html#cordes">Les cordes</a></li>
+                        <li><a href="Jonglage-feu.html#agres-maison">Les agrès faits maison</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="apprentissage.html">Apprentissage</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Apprentissage" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="apprentissage.html">Apprentissage du jonglage</a></li>
+                        <li><a href="apprentissage.html#tribe-school">Tribe School</a></li>
+                        <li><a href="apprentissage.html#tribe-forge">Tribe Forge</a></li>
+                    </ul>
+                </li>
+
+                <li class="separateur-menu"><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="academie labo">
+        <div class="labo-entete">
+            <div class="labo-largeur">
+                <div class="labo-liens">
+                    <a href="academie-egeor.html#activites">Retour à l’Académie</a>
+                    <a href="#grimoire">Fiches de sorts</a>
+                    <a href="grimoire-egeor.html#sorts">Ouvrir mon grimoire</a>
+                </div>
+                <h1>Le Laboratoire runique</h1>
+            </div>
+        </div>
+
+        <div class="labo-largeur labo-contenu">
+            <section class="labo-panneau labo-defi" id="atelier" aria-labelledby="titre-defi">
+                <div id="labo-defis" class="labo-defis" role="group" aria-label="Défis du laboratoire"></div>
+                <div class="labo-objectif">
+                    <div class="labo-vignette labo-illustration-sort" hidden>
+                        <img id="labo-vignette" class="labo-image-parchemin-integre" src="Images/labo-boule-de-feu-parchemin.webp" alt="Boule tourbillonnante de flammes" width="600" height="600">
+                    </div>
+                    <div>
+                        <h2 id="titre-defi">Les quatre éléments</h2>
+                        <p id="consigne-defi">Clique au milieu du cercle pour choisir une rune, puis observe ce que son élément fait tout seul. Essaie le feu, la terre, l’eau et l’air dans l’ordre de ton choix avant de composer ton premier sort.</p>
+                        <ul id="labo-essais-initiation" class="labo-essais-initiation" aria-label="Éléments à essayer" hidden></ul>
+                    </div>
+                </div>
+
+                <div class="labo-etabli">
+                    <form id="labo-composition" class="labo-composition">
+                        <button id="labo-choisir-composition" class="labo-bouton-secondaire" type="button" hidden>Composer en deux runes</button>
+                        <div id="labo-cercles" class="labo-cercles"></div>
+                        <button class="labo-bouton" id="labo-invoquer" type="submit" disabled>Essayer cet élément</button>
+                    </form>
+
+                    <div class="labo-demonstration">
+                        <div class="labo-scene" id="labo-scene" data-etat="pret" aria-hidden="true">
+                            <div class="labo-givre">
+                                <div class="labo-cristaux-givre">
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                    <span class="labo-cristal-givre"></span>
+                                </div>
+                            </div>
+                            <div class="labo-egeor"></div>
+                            <div class="labo-trainee"></div>
+                            <span class="labo-initiation-flamme"></span>
+                            <svg class="labo-initiation-eau" viewBox="0 0 120 215" preserveAspectRatio="none">
+                                <defs>
+                                    <path id="labo-courbe-initiation-eau" pathLength="1"
+                                        d="M 2 4 C 49 1 74 53 89 111 C 98 143 99 180 104 207"/>
+                                </defs>
+                                <use href="#labo-courbe-initiation-eau" class="labo-initiation-jet"/>
+                                <use href="#labo-courbe-initiation-eau" class="labo-initiation-reflets"/>
+                                <g class="labo-initiation-eclaboussure">
+                                    <ellipse cx="104" cy="208" rx="13" ry="3"/>
+                                    <path d="M 98 205 Q 94 195 90 197 M 109 205 Q 114 195 118 198"/>
+                                </g>
+                            </svg>
+                            <svg class="labo-initiation-air" viewBox="0 0 120 96">
+                                <path d="M 52 49 C 38 51 24 48 22 38 C 19 26 38 23 38 34 C 38 38 34 39 31 37"/>
+                                <path d="M 62 45 C 69 37 63 23 76 16 C 87 10 101 19 96 28 C 92 34 84 32 84 26"/>
+                                <path d="M 65 54 C 77 48 100 48 101 59 C 103 69 88 73 84 66"/>
+                                <path d="M 54 56 C 59 64 54 70 46 72 C 36 76 40 86 48 85"/>
+                            </svg>
+                            <div class="labo-sort-feu">
+                                <img class="labo-orbe" src="Images/labo-boule-de-feu.webp" alt="" width="600" height="600">
+                                <span class="labo-braise"></span>
+                                <span class="labo-braise"></span>
+                                <span class="labo-braise"></span>
+                                <span class="labo-braise"></span>
+                            </div>
+                            <div class="labo-fontaine">
+                                <span class="labo-vasque-eau"></span>
+                                <span class="labo-arc-eau"></span>
+                                <span class="labo-arc-eau labo-arc-eau-droite"></span>
+                                <span class="labo-goutte-eau"></span>
+                                <span class="labo-goutte-eau"></span>
+                                <span class="labo-goutte-eau"></span>
+                                <span class="labo-goutte-eau"></span>
+                            </div>
+                            <div class="labo-tourbillon">
+                                <span class="labo-tourbillon-disque">
+                                    <span class="labo-tourbillon-courant"></span>
+                                </span>
+                            </div>
+                            <div class="labo-bourrasque">
+                                <span class="labo-filet-vent"></span>
+                                <span class="labo-filet-vent"></span>
+                                <span class="labo-filet-vent"></span>
+                                <span class="labo-feuille-vent"></span>
+                                <span class="labo-feuille-vent"></span>
+                                <span class="labo-feuille-vent"></span>
+                                <span class="labo-feuille-vent"></span>
+                            </div>
+                            <div class="labo-mur-invoque labo-mur-de-pierres">
+                                <img src="Images/labo-mur-de-pierres-scene.webp" alt="" width="600" height="600">
+                            </div>
+                            <div class="labo-mur-invoque labo-mur-de-glace">
+                                <span class="labo-eau-a-geler"></span>
+                                <img src="Images/labo-mur-de-glace-irregulier.webp" alt="" width="600" height="600">
+                            </div>
+                            <div class="labo-monticule">
+                                <span class="labo-grain-monticule"></span>
+                                <span class="labo-grain-monticule"></span>
+                                <span class="labo-grain-monticule"></span>
+                                <span class="labo-grain-monticule"></span>
+                            </div>
+                            <div class="labo-eboulement">
+                                <span class="labo-rocher-source"></span>
+                                <span class="labo-fragment-roche"></span>
+                                <span class="labo-fragment-roche"></span>
+                                <span class="labo-fragment-roche"></span>
+                                <span class="labo-fragment-roche"></span>
+                                <span class="labo-fragment-roche"></span>
+                            </div>
+                            <div class="labo-cone-de-feu">
+                                <span class="labo-jet-de-feu"></span>
+                                <span class="labo-braise-du-souffle"></span>
+                                <span class="labo-braise-du-souffle"></span>
+                                <span class="labo-braise-du-souffle"></span>
+                                <span class="labo-braise-du-souffle"></span>
+                            </div>
+                            <div class="labo-tornade">
+                                <span class="labo-feuille-tornade"></span>
+                                <span class="labo-feuille-tornade"></span>
+                                <span class="labo-feuille-tornade"></span>
+                            </div>
+                            <div class="labo-meteore">
+                                <span class="labo-eclat-meteore"></span>
+                            </div>
+                            <div class="labo-coulee-lave">
+                                <img src="Images/labo-lave-torrentielle.webp" alt="" width="600" height="600" loading="lazy">
+                            </div>
+                            <div class="labo-pluie-flammeches">
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                                <span class="labo-flammeche"></span>
+                            </div>
+                            <div class="labo-noeud-vents">
+                                <span class="labo-courant-noeud"></span>
+                                <span class="labo-courant-noeud"></span>
+                                <span class="labo-courant-noeud"></span>
+                                <span class="labo-courant-noeud"></span>
+                            </div>
+                            <div class="labo-tempete-neige">
+                                <span class="labo-rafale-neige labo-rafale-neige-legere"></span>
+                                <div class="labo-rafales-intermediaires">
+                                    <span class="labo-rafale-neige labo-rafale-neige-intermediaire"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-intermediaire"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-intermediaire"></span>
+                                </div>
+                                <div class="labo-rafales-maxima">
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                    <span class="labo-rafale-neige labo-rafale-neige-forte"></span>
+                                </div>
+                                <div class="labo-flocons-tempete">
+                                    <span class="labo-flocon-tempete"></span>
+                                    <span class="labo-flocon-tempete"></span>
+                                    <span class="labo-flocon-tempete"></span>
+                                    <span class="labo-flocon-tempete"></span>
+                                    <span class="labo-flocon-tempete"></span>
+                                    <span class="labo-flocon-tempete"></span>
+                                </div>
+                            </div>
+                            <div class="labo-rate">
+                                <i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                        </div>
+                        <p id="labo-resultat" class="labo-resultat" role="status">Egéor · Place l’élément de ton choix au centre du cercle. Je m’occupe de la baguette !</p>
+                        <button id="labo-suite-initiation" class="labo-bouton-secondaire" type="button" hidden>Relire le mot d’Egéor</button>
+                        <p id="labo-succes" class="labo-suite" hidden><a href="#grimoire">Voir la formule dans mon grimoire</a></p>
+                    </div>
+                </div>
+
+                <noscript><p>Active JavaScript pour assembler les runes et invoquer ton sort.</p></noscript>
+            </section>
+
+            <section id="grimoire" class="labo-panneau labo-grimoire" aria-labelledby="titre-grimoire" tabindex="-1">
+                <div class="labo-grimoire-entete">
+                    <h2 id="titre-grimoire">Mon grimoire</h2>
+                    <button id="labo-reinitialiser" class="labo-bouton-secondaire" type="button" aria-haspopup="dialog" aria-controls="labo-dialogue-reinitialisation" disabled>Réinitialiser la progression</button>
+                </div>
+                <h3 class="labo-titre-rubrique">Sorts par élément</h3>
+                <div id="labo-decouvertes" class="labo-index-sorts"></div>
+                <h3 class="labo-titre-rubrique">Bibliothèque de runes</h3>
+                <p>Le cercle te propose les runes disponibles de la famille demandée. Retrouve-les ici.</p>
+                <div id="labo-bibliotheque" class="labo-bibliotheque"></div>
+                <p class="labo-suite"><a href="#atelier">Retour au cercle runique</a></p>
+            </section>
+
+            <dialog id="labo-choix-rune" class="labo-dialogue" aria-labelledby="titre-choix-rune">
+                <div class="labo-dialogue-entete">
+                    <h2 id="titre-choix-rune"></h2>
+                    <button id="labo-fermer-choix" class="labo-fermer-choix" type="button" aria-label="Fermer le choix de rune">×</button>
+                </div>
+                <div id="labo-options-runes" class="labo-options-runes"></div>
+                <button id="labo-retirer-rune" class="labo-retirer-rune" type="button" hidden>Retirer la rune</button>
+            </dialog>
+
+            <dialog class="grimoire-fiche" id="labo-fiche-sort" aria-labelledby="labo-fiche-sort-titre"></dialog>
+
+            <dialog id="labo-fin-initiation" class="labo-dialogue labo-dialogue-initiation" aria-labelledby="titre-fin-initiation">
+                <div class="labo-dialogue-entete">
+                    <h2 id="titre-fin-initiation" tabindex="-1">Bravo, tu as éveillé les quatre éléments&nbsp;!</h2>
+                    <button id="labo-fermer-initiation" class="labo-fermer-choix" type="button" aria-label="Fermer le mot d’Egéor">×</button>
+                </div>
+                <div class="labo-recit-initiation" tabindex="0" role="region" aria-label="Le mot d’Egéor">
+                    <ul class="labo-options-runes labo-cartes-initiation" aria-label="Les quatre éléments"></ul>
+                    <div class="labo-texte-initiation">
+                        <p>Le feu a dansé, la terre a pris la forme d’un rocher, l’eau a jailli et l’air s’est mis à souffler.</p>
+                        <p>Mais ce n’est que le début de ton apprentissage&nbsp;!</p>
+                        <p>En combinant les runes, tu vas apprendre à façonner les éléments, à les mettre en mouvement et à créer des sorts toujours plus impressionnants.</p>
+                        <p>Et derrière chaque sort se cache un <strong>secret scientifique</strong> que je te révélerai. Car les pouvoirs de la nature sont parfois aussi extraordinaires que ceux de la magie&nbsp;!</p>
+                    </div>
+                </div>
+                <div class="labo-actions-dialogue">
+                    <button id="labo-creer-premier-sort" class="labo-bouton" type="button">Créer un sort</button>
+                </div>
+            </dialog>
+
+            <dialog id="labo-decouverte" class="labo-dialogue labo-dialogue-decouverte" aria-labelledby="titre-decouverte">
+                <div class="labo-dialogue-entete">
+                    <h2 id="titre-decouverte" tabindex="-1"></h2>
+                    <button id="labo-fermer-decouverte" class="labo-fermer-choix" type="button" aria-label="Fermer la fiche de découverte">×</button>
+                </div>
+                <div class="labo-fiche-decouverte" tabindex="0" role="region" aria-labelledby="titre-science-decouverte">
+                    <div class="labo-portrait-sort labo-illustration-sort">
+                        <img id="labo-image-decouverte" alt="" width="600" height="600">
+                    </div>
+                    <div>
+                        <p id="labo-recette-decouverte" class="labo-recette"></p>
+                        <div id="labo-runes-debloquees"></div>
+                        <h3 id="titre-science-decouverte" class="labo-titre-rubrique">Le secret scientifique d’Egéor</h3>
+                        <p id="labo-science-decouverte"></p>
+                    </div>
+                </div>
+                <div class="labo-actions-dialogue">
+                    <button id="labo-suite-defi" class="labo-bouton" type="button">Sort suivant</button>
+                    <a id="labo-ouvrir-grimoire" href="#grimoire">Voir dans le grimoire</a>
+                </div>
+            </dialog>
+
+            <dialog id="labo-fin-parcours" class="labo-dialogue labo-fin-parcours" aria-labelledby="titre-fin-parcours" aria-describedby="labo-felicitations">
+                <span class="labo-sceau-elementaliste" aria-hidden="true">◇</span>
+                <h2 id="titre-fin-parcours" tabindex="-1">Bravo, tu as terminé le laboratoire&nbsp;!</h2>
+                <p id="labo-felicitations">Egéor te remet ton <strong>diplôme d’élémentaliste</strong>. Garde ta baguette à portée de main. De nouveaux secrets t’attendent bientôt au laboratoire…</p>
+                <p id="labo-diplome-non-enregistre" hidden>Si ton navigateur permet d’enregistrer tes découvertes, ton diplôme sera disponible dans le grimoire.</p>
+                <form class="labo-actions-dialogue" method="dialog">
+                    <a id="labo-voir-diplome" class="labo-bouton" href="grimoire-egeor.html#diplome">Voir mon diplôme</a>
+                    <button class="labo-bouton-secondaire" type="submit">Revenir au laboratoire</button>
+                </form>
+            </dialog>
+
+            <dialog id="labo-dialogue-reinitialisation" class="labo-dialogue" aria-labelledby="titre-reinitialisation" aria-describedby="labo-effet-reinitialisation">
+                <div class="labo-dialogue-entete">
+                    <h2 id="titre-reinitialisation">Recommencer l’apprentissage ?</h2>
+                </div>
+                <p id="labo-effet-reinitialisation">Tes essais, tes sorts découverts et tes runes débloquées seront effacés dans ce navigateur. Tu recommenceras avec les quatre éléments.</p>
+                <p id="labo-erreur-reinitialisation" role="alert" hidden>Le navigateur a bloqué l’effacement de la progression.</p>
+                <form class="labo-actions-dialogue" method="dialog">
+                    <button class="labo-bouton-secondaire" value="annuler" autofocus>Annuler</button>
+                    <button class="labo-bouton" value="reinitialiser">Réinitialiser</button>
+                </form>
+            </dialog>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Nico le Jongleur de Feu — Spectacles de feu &amp; pyrotechnie<br>
+            contact direct <strong>07 52 06 85 76</strong></p>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-mobile-toggle');
+        const menuPrincipal = document.querySelector('#menu-principal');
+        menuToggle.addEventListener('click', () => {
+            const ouvert = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!ouvert));
+            menuPrincipal.classList.toggle('ouvert', !ouvert);
+        });
+        document.querySelectorAll('.sous-menu-toggle').forEach((bouton) => {
+            bouton.addEventListener('click', () => {
+                const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+                bouton.setAttribute('aria-expanded', String(!ouvert));
+                bouton.parentElement.classList.toggle('ouvert', !ouvert);
+            });
+        });
+    </script>
+</body>
+</html>

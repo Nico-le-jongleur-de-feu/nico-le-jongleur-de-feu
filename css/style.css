@@ -1361,6 +1361,77 @@ body {
 .spectacle-lien { color: inherit; text-decoration: none; }
 .spectacle-lien:hover, .spectacle-lien:focus-visible { color: #ff7a00; text-decoration: underline; }
 
+/* Invitation à l’Académie d’Egéor */
+.egeor-invitation {
+    position: relative;
+    margin-top: 1.4rem;
+    padding: clamp(1.05rem, 3.2vw, 2rem);
+    border: 1px solid #b17e4b;
+    border-radius: 0.45rem;
+    background: linear-gradient(110deg, #fff1d2ee, #f3d9abe8),
+        #f3d9ab url('../Images/labo-fond-parchemin.webp') center / cover no-repeat;
+    color: #43261a;
+    text-align: left;
+}
+
+.egeor-invitation::before {
+    position: absolute;
+    inset: 0.35rem;
+    border: 1px solid #a4774d7d;
+    border-radius: 0.23rem;
+    content: '';
+    pointer-events: none;
+}
+
+.egeor-invitation h3 {
+    margin-bottom: 0.45rem;
+    color: #633624;
+    font: 700 clamp(1.35rem, 3.1vw, 1.9rem)/1.15 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+.egeor-invitation p {
+    max-width: 76ch;
+    color: inherit;
+}
+
+.egeor-invitation-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 48px;
+    max-width: 100%;
+    margin-top: 0.9rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.45rem;
+    border: 1px solid #b78249;
+    border-radius: 0.35rem;
+    background: linear-gradient(#603625, #391e17);
+    box-shadow: inset 0 0 0 2px #c28b465c, 0 0.2rem 0.5rem #4d281b42;
+    color: #fff0c7;
+    font: 700 1rem/1.25 'Palatino Linotype', Palatino, Georgia, serif;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+
+.egeor-invitation-lien:hover {
+    background: linear-gradient(#784632, #4b291c);
+}
+
+.egeor-invitation-lien:focus-visible {
+    outline: 2px solid #622e20;
+    outline-offset: 3px;
+}
+
+.egeor-invitation-sceau {
+    display: grid;
+    flex: 0 0 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 3px double #e6b778;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #a34a3d, #762c25);
+    color: #ffe3a7;
+}
+
 /* Cartes « Pour quels événements ? » des pages spectacles */
 .spectacle-evenements > article {
     padding: 25px;

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Grimoire | Académie d’Egéor</title>
+    <meta name="description" content="Feuillette ton grimoire et retrouve tes sorts, tes parchemins et tes diplômes de l’Académie d’Egéor.">
+    <link rel="canonical" href="https://nico-le-jongleur-de-feu.fr/grimoire-egeor.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/academie-egeor.css">
+    <link rel="stylesheet" href="css/cercle-runique.css">
+    <link rel="stylesheet" href="css/fiches-sorts.css">
+    <link rel="stylesheet" href="css/parchemins-egeor.css">
+    <link rel="stylesheet" href="css/grimoire-egeor.css">
+    <script src="js/laboratoire-runique-data.js" defer></script>
+    <script src="js/cercle-runique.js" defer></script>
+    <script src="js/fiches-sorts.js" defer></script>
+    <script src="js/mystere-egeor.js" defer></script>
+    <script src="js/epreuve-apprentis-diplome.js" defer></script>
+    <script src="js/diplomes-academie.js" defer></script>
+    <script src="js/grimoire-egeor.js" defer></script>
+</head>
+<body class="page-academie-egeor menu-responsive">
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Images/logo.png" alt="Nico le Jongleur de Feu">
+                    <span>&nbsp;Nico le jongleur de feu</span>
+                </a>
+            </div>
+
+            <button class="menu-mobile-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="menu-principal">
+                <li class="menu-deroulant">
+                    <a href="spectacles.html">Spectacles</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Spectacles" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="spectacles.html">Tous les Spectacles</a></li>
+                        <li><a href="spectacle-signature.html">✨ Spectacle Signature</a></li>
+                        <li><a href="mage-de-feu.html">🪄 Egéor, le Sorcier de Feu</a></li>
+                        <li><a href="spectacle-halloween.html">🎃 Les Flammes de l'Enfer</a></li>
+                        <li><a href="spectacle-mariage-prestige.html">❤️‍🔥 Spectacle Mariage Prestige</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="prestations.html">Prestations</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Prestations" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="prestations.html">Toutes les prestations</a></li>
+                        <li><a href="Jonglage-feu.html">Jonglage de feu</a></li>
+                        <li><a href="decors-enflammes.html">Décors enflammés</a></li>
+                        <li><a href="artifices-pyrotechnie.html">Artifices et pyrotechnie</a></li>
+                        <li><a href="effets-de-feu.html">Effets de feu</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="evenements.html">Evénements</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Evénements" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="evenements.html">Tous les événements</a></li>
+                        <li><a href="animation-mariage.html">Mariage</a></li>
+                        <li><a href="fete-communale.html">Fête communale et fête de village</a></li>
+                        <li><a href="marche-noel.html">Marché de Noël</a></li>
+                        <li><a href="animation-halloween.html">Halloween</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="Jonglage-feu.html">Jonglage de feu</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Jonglage de feu" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="Jonglage-feu.html">Tous les agrès</a></li>
+                        <li><a href="Jonglage-feu.html#staff">Le bâton (staff)</a></li>
+                        <li><a href="Jonglage-feu.html#bolas">Les bolas (poï)</a></li>
+                        <li><a href="Jonglage-feu.html#massues">Les massues</a></li>
+                        <li><a href="Jonglage-feu.html#epees">Les épées</a></li>
+                        <li><a href="Jonglage-feu.html#dragon-staff">Le dragon-staff</a></li>
+                        <li><a href="Jonglage-feu.html#rope-dart">Le rope-dart</a></li>
+                        <li><a href="Jonglage-feu.html#cordes">Les cordes</a></li>
+                        <li><a href="Jonglage-feu.html#agres-maison">Les agrès faits maison</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu-deroulant">
+                    <a href="apprentissage.html">Apprentissage</a>
+                    <button class="sous-menu-toggle" type="button" aria-label="Afficher le sous-menu Apprentissage" aria-expanded="false">⌄</button>
+                    <ul class="sous-menu">
+                        <li><a href="apprentissage.html">Apprentissage du jonglage</a></li>
+                        <li><a href="apprentissage.html#tribe-school">Tribe School</a></li>
+                        <li><a href="apprentissage.html#tribe-forge">Tribe Forge</a></li>
+                    </ul>
+                </li>
+
+                <li class="separateur-menu"><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="academie grimoire">
+        <div class="grimoire-salle">
+            <a class="grimoire-retour" href="academie-egeor.html">← Retour à l’Académie</a>
+            <h1>Mon Grimoire</h1>
+            <div class="grimoire-bibliotheque" id="grimoire-livre">
+                <nav class="grimoire-commandes" aria-label="Tourner les pages du grimoire" hidden>
+                    <button type="button" class="grimoire-precedente" aria-label="Page précédente"><span class="grimoire-fleche" aria-hidden="true">←</span> <span class="grimoire-libelle" aria-hidden="true">Précédente</span></button>
+                    <div class="grimoire-pagination">
+                        <span id="grimoire-pagination" role="status"></span>
+                        <a href="#sommaire">Sommaire</a>
+                    </div>
+                    <button type="button" class="grimoire-suivante" aria-label="Page suivante"><span class="grimoire-libelle" aria-hidden="true">Suivante</span> <span class="grimoire-fleche" aria-hidden="true">→</span></button>
+                </nav>
+                <div class="grimoire-livre">
+                    <section class="grimoire-page" id="sommaire" aria-labelledby="titre-sommaire" tabindex="-1">
+                        <div class="grimoire-sigle" aria-hidden="true">✦</div>
+                        <h2 id="titre-sommaire">Sommaire</h2>
+                        <ol class="grimoire-sommaire">
+                            <li><a href="#progression">Mon apprentissage <span aria-hidden="true"></span></a></li>
+                            <li><a href="#sorts">Sorts du laboratoire <span aria-hidden="true"></span></a></li>
+                            <li><a href="#runes">Runes et cercles <span aria-hidden="true"></span></a></li>
+                            <li><a href="#parchemins">Parchemins <span aria-hidden="true"></span></a></li>
+                            <li><a href="#potion">Potion de jouvence <span aria-hidden="true"></span></a></li>
+                            <li><a href="#diplome">Diplômes <span aria-hidden="true"></span></a></li>
+                            <li><a href="#souvenirs">Les rendez-vous d’Egéor <span aria-hidden="true"></span></a></li>
+                        </ol>
+                    </section>
+                    <section class="grimoire-page" id="progression" aria-labelledby="titre-progression" tabindex="-1">
+                        <div class="grimoire-sigle" aria-hidden="true">✧</div>
+                        <h2 id="titre-progression">Mon apprentissage</h2>
+                        <p>Ton grimoire s’écrit au fil de tes découvertes.</p>
+                        <dl class="grimoire-bilan" id="grimoire-bilan"></dl>
+                    </section>
+                    <section class="grimoire-page" id="sorts" aria-labelledby="titre-sorts" tabindex="-1" hidden>
+                        <h2 id="titre-sorts">Sorts du laboratoire</h2>
+                        <p>Choisis un élément. Chaque sort ouvre sa fiche quand tu l’as invoqué au laboratoire.</p>
+                        <ol class="grimoire-sommaire" id="grimoire-index-sorts"></ol>
+                        <a class="grimoire-action" href="laboratoire-runique.html">Ouvrir le laboratoire →</a>
+                    </section>
+                    <section class="grimoire-page" id="runes" aria-labelledby="titre-runes" tabindex="-1" hidden>
+                        <h2 id="titre-runes">Les runes</h2>
+                        <p class="grimoire-instruction-runes">Choisis une rune pour lire son effet.</p>
+                        <div class="grimoire-runes" id="grimoire-runes"></div>
+                    </section>
+                    <section class="grimoire-page" id="cercles" aria-labelledby="titre-cercles" tabindex="-1" hidden>
+                        <h2 id="titre-cercles">Les cercles runiques</h2>
+                        <ul class="grimoire-cercles" id="grimoire-cercles"></ul>
+                    </section>
+                    <section class="grimoire-page" id="parchemins" aria-labelledby="titre-parchemins" tabindex="-1" hidden>
+                        <h2 id="titre-parchemins">Parchemins</h2>
+                        <ul class="grimoire-parchemins"></ul>
+                    </section>
+                    <section class="grimoire-page" id="potion" aria-labelledby="titre-potion" tabindex="-1" hidden>
+                        <h2 id="titre-potion">Potion de jouvence</h2>
+                        <div id="grimoire-potion"></div>
+                        <a class="grimoire-action" href="mystere-egeor.html#potion">Aller à l’atelier des potions →</a>
+                    </section>
+                    <section class="grimoire-page" id="diplome" aria-labelledby="titre-diplome" tabindex="-1" hidden>
+                        <h2 id="titre-diplome">Diplômes</h2>
+                        <p class="grimoire-consigne-diplomes">Clique sur un diplôme obtenu pour le personnaliser et le télécharger.</p>
+                        <ul class="grimoire-diplomes" id="grimoire-diplomes"></ul>
+                    </section>
+                    <section class="grimoire-page" id="souvenirs" aria-labelledby="titre-souvenirs" tabindex="-1" hidden>
+                        <h2 id="titre-souvenirs">Les rendez-vous d’Egéor</h2>
+                        <a class="grimoire-action" href="mage-de-feu.html">Le spectacle d’Egéor →</a>
+                        <h3>Où retrouver Egéor ?</h3>
+                        <ul class="grimoire-rendez-vous">
+                            <li>
+                                <time datetime="2026-12-12">12 décembre 2026</time>
+                                <strong>Saint-Jean-d’Arvey</strong>
+                            </li>
+                            <li>
+                                <time datetime="2026-12-13">13 décembre 2026</time>
+                                <div>
+                                    <strong>Lyon, place Monplaisir</strong>
+                                    <small>En duo avec Eldro le Viking</small>
+                                </div>
+                            </li>
+                            <li>
+                                <time datetime="2026-12-30">30 décembre 2026</time>
+                                <strong>Praz-sur-Arly</strong>
+                            </li>
+                        </ul>
+                        <a class="grimoire-action" href="hibou-egeor.html">Envoyer un hibou à Egéor →</a>
+                        <p>Écris-lui avec l’aide d’un adulte.</p>
+                    </section>
+                    <div class="grimoire-feuillet" aria-hidden="true" hidden></div>
+                </div>
+                <noscript><p>Active JavaScript pour feuilleter le grimoire et retrouver tes découvertes. Les activités restent accessibles depuis <a href="academie-egeor.html">l’Académie</a>.</p></noscript>
+            </div>
+            <dialog class="grimoire-fiche" id="grimoire-fiche-sort" aria-labelledby="grimoire-fiche-titre"></dialog>
+            <dialog class="grimoire-fiche grimoire-fiche-diplome" id="grimoire-fiche-diplome" aria-labelledby="grimoire-fiche-diplome-titre">
+                <div class="grimoire-fiche-entete">
+                    <span class="grimoire-sceau-diplome" id="grimoire-fiche-diplome-sceau" aria-hidden="true"></span>
+                    <h2 id="grimoire-fiche-diplome-titre" tabindex="-1"></h2>
+                    <form method="dialog">
+                        <button class="grimoire-fermer-fiche" type="submit" aria-label="Fermer la fiche">×</button>
+                    </form>
+                </div>
+                <form class="grimoire-formulaire-diplome" id="grimoire-formulaire-diplome">
+                    <label for="grimoire-nom-diplome">Ton prénom ou ton nom de sorcier</label>
+                    <input id="grimoire-nom-diplome" name="nom" type="text" required maxlength="60" autocomplete="off">
+                    <label for="grimoire-photo-diplome">Ta photo (facultative)</label>
+                    <input id="grimoire-photo-diplome" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="grimoire-usage-photo">
+                    <button class="grimoire-retirer-photo" type="button" data-retirer-photo hidden>Retirer la photo</button>
+                    <p id="grimoire-usage-photo">Le site n’envoie ni ne conserve ta photo. Elle apparaît uniquement dans le PDF téléchargé. Formats acceptés&nbsp;: JPG, PNG ou WebP.</p>
+                    <button class="grimoire-telecharger-diplome" type="submit">Télécharger le diplôme (PDF)</button>
+                    <p class="grimoire-retour-diplome" role="status"></p>
+                </form>
+            </dialog>
+            <dialog class="grimoire-fiche grimoire-fiche-rune" id="grimoire-fiche-rune" aria-labelledby="grimoire-fiche-rune-titre">
+                <div class="grimoire-fiche-entete">
+                    <span id="grimoire-fiche-rune-symbole"></span>
+                    <h2 id="grimoire-fiche-rune-titre" tabindex="-1"></h2>
+                    <form method="dialog">
+                        <button class="grimoire-fermer-fiche" type="submit" aria-label="Fermer la fiche">×</button>
+                    </form>
+                </div>
+                <div class="grimoire-texte-rune">
+                    <p class="grimoire-famille-rune-fiche" id="grimoire-fiche-rune-famille"></p>
+                    <p id="grimoire-fiche-rune-definition"></p>
+                </div>
+            </dialog>
+            <dialog class="grimoire-fiche grimoire-fiche-parchemin" id="grimoire-fiche-parchemin" aria-labelledby="grimoire-fiche-parchemin-titre">
+                <div class="grimoire-fiche-entete">
+                    <img id="grimoire-fiche-parchemin-image" width="480" height="480" alt="">
+                    <h2 id="grimoire-fiche-parchemin-titre" tabindex="-1"></h2>
+                    <form method="dialog">
+                        <button class="grimoire-fermer-fiche" type="submit" aria-label="Fermer la fiche">×</button>
+                    </form>
+                </div>
+                <div class="grimoire-parchemin-contenu">
+                    <div class="grimoire-parchemin-notes">
+                        <p id="grimoire-fiche-parchemin-description"></p>
+                        <div id="grimoire-fiche-parchemin-enigme"></div>
+                        <form class="grimoire-formule-parchemin" id="grimoire-formule-parchemin">
+                            <label for="grimoire-saisie-formule">Formule magique du parchemin</label>
+                            <input id="grimoire-saisie-formule" name="formule" type="text" required maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit">Ouvrir le parchemin</button>
+                        </form>
+                        <p class="grimoire-retour-parchemin" id="grimoire-retour-parchemin" role="status"></p>
+                    </div>
+                    <div class="grimoire-parchemin-visuel" id="grimoire-fiche-parchemin-visuel"></div>
+                </div>
+            </dialog>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Nico le Jongleur de Feu — Spectacles de feu &amp; pyrotechnie<br>
+            contact direct <strong>07 52 06 85 76</strong></p>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-mobile-toggle');
+        const menuPrincipal = document.querySelector('#menu-principal');
+        menuToggle.addEventListener('click', () => {
+            const ouvert = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!ouvert));
+            menuPrincipal.classList.toggle('ouvert', !ouvert);
+        });
+        document.querySelectorAll('.sous-menu-toggle').forEach((bouton) => {
+            bouton.addEventListener('click', () => {
+                const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+                bouton.setAttribute('aria-expanded', String(!ouvert));
+                bouton.parentElement.classList.toggle('ouvert', !ouvert);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+.mystere-enigme {
+    margin-top: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #b78a5b;
+}
+
+.mystere-enigme :is(h4, p) {
+    margin-bottom: 0.4rem;
+}
+
+.mystere-face-parchemin {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1056 / 1489;
+    overflow: hidden;
+    border-radius: 0.2rem;
+}
+
+.mystere-face-parchemin.mystere-face-scellee {
+    border: 1px solid #9a5c35;
+    background: radial-gradient(ellipse at center, #f8d38505 30%, #6e2d164f),
+        #e9b879 url('../Images/labo-fond-parchemin.webp') center / cover no-repeat;
+    box-shadow: inset 0 0 1rem #793d2480;
+}
+
+.mystere-face-parchemin img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mystere-cachet-magique {
+    display: grid;
+    place-items: center;
+    width: 43%;
+    max-width: 5.6rem;
+    aspect-ratio: 1;
+    border: 2px solid #702b20;
+    border-radius: 48% 52% 49% 51%;
+    background: radial-gradient(circle at 37% 29%, #bc594b, #8b332c 66%, #67261f);
+    box-shadow: inset 0 0 0 3px #a5443a, inset 0 0 0 5px #7f3027, 0 0.25rem 0.45rem #582a2380;
+    color: #ffe4a8;
+    font-size: clamp(1.35rem, 5vw, 2.65rem);
+    line-height: 1;
+    text-shadow: 0 1px 2px #4c231b;
+}
+
+.mystere-runes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(2.65rem, 1fr));
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+}
+
+.mystere-runes > div {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border: 1px solid #ad794c;
+    border-radius: 0.25rem;
+    background: #fff0cd;
+}
+
+.mystere-runes dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.mystere-runes svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

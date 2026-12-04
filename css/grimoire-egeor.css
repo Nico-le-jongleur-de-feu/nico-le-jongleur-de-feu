@@ -1,0 +1,789 @@
+.grimoire {
+    background:
+        radial-gradient(ellipse at 50% 35%, #4f2e1d, transparent 68%),
+        repeating-linear-gradient(3deg, #1d120e 0 2px, #241813 3px 4px);
+}
+
+.grimoire [hidden] {
+    display: none;
+}
+
+.grimoire-salle {
+    width: min(100% - 2rem, 76rem);
+    margin-inline: auto;
+    padding-block: 0.9rem 2.75rem;
+}
+
+.grimoire .grimoire-retour {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffe4b4;
+    text-underline-offset: 0.24em;
+}
+
+.grimoire h1 {
+    margin: 0.2rem 0 1.15rem;
+    color: #ffe0aa;
+    font: 700 clamp(2.4rem, 6vw, 4.65rem)/1.07 var(--titre);
+    text-align: center;
+    text-shadow: 0 0.16rem 1rem #140a04;
+}
+
+.grimoire-bibliotheque {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 89px;
+}
+
+.grimoire-livre {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    block-size: clamp(35rem, 61vw, 48rem);
+    padding: clamp(2.2rem, 5vw, 4.8rem) 8.8%;
+    background: url('../Images/grimoire-ouvert.webp') center / 100% 100% no-repeat;
+    filter: drop-shadow(0 1rem 1.1rem #130904aa);
+    perspective: 1300px;
+}
+
+.grimoire .grimoire-page {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 min(4vw, 3.65rem) 0 0;
+    color: var(--encre);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    scrollbar-width: none;
+    scroll-margin-top: 6.25rem;
+}
+
+.grimoire .grimoire-page::-webkit-scrollbar {
+    display: none;
+}
+
+.grimoire .grimoire-page.grimoire-page-droite {
+    padding: 0 0 0 min(4vw, 3.65rem);
+}
+
+.grimoire .grimoire-page:focus-visible {
+    outline: 2px dashed #7b4428;
+    outline-offset: 0.3rem;
+}
+
+.grimoire .grimoire-page h2 {
+    margin: 0 0 0.75rem;
+    color: #5b2c1a;
+    font: 700 clamp(1.6rem, 3vw, 2.6rem)/1.08 var(--titre);
+    text-align: left;
+}
+
+.grimoire .grimoire-page h2::after {
+    width: 100%;
+    height: 1px;
+    margin: 0.7rem 0 0;
+    background: linear-gradient(90deg, #8b4e2f9e, transparent);
+}
+
+.grimoire .grimoire-page h3 {
+    margin: 0.75rem 0 0.2rem;
+    color: #5b2c1a;
+    font: 700 1.06rem/1.26 var(--titre);
+}
+
+.grimoire .grimoire-page p {
+    margin: 0 0 0.7rem;
+    color: var(--encre);
+    font-size: 1rem;
+    line-height: 1.48;
+}
+
+.grimoire .grimoire-page a {
+    color: #71341e;
+}
+
+.grimoire .grimoire-page :is(a, button):focus-visible {
+    outline: 2px solid #783e25;
+    outline-offset: 2px;
+}
+
+.grimoire-sigle {
+    display: grid;
+    place-items: center;
+    width: clamp(2.6rem, 5vw, 4.3rem);
+    aspect-ratio: 1;
+    margin-block: 0 0.9rem;
+    border: 3px double #a16841;
+    border-radius: 50%;
+    color: #793f2a;
+    font-size: clamp(1.15rem, 3vw, 2rem);
+}
+
+.grimoire-sommaire {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-sommaire a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    border-bottom: 1px dotted #9e6d43;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.grimoire-sommaire a:hover {
+    text-decoration: underline;
+}
+
+.grimoire-sommaire a span {
+    color: #704b34;
+    font-weight: 400;
+}
+
+.grimoire-compteur-element {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.grimoire-bilan {
+    margin: 0;
+}
+
+.grimoire-bilan > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dotted #9e6d43;
+}
+
+.grimoire-bilan dd {
+    margin: 0;
+    color: #5b2c1a;
+    font-weight: 700;
+    text-align: right;
+}
+
+.grimoire-diplomes {
+    display: grid;
+    gap: clamp(0.35rem, 0.9vw, 0.65rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire .grimoire-page .grimoire-consigne-diplomes {
+    margin-bottom: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.32;
+}
+
+.grimoire-carte-diplome,
+.grimoire-fiche-diplome {
+    --couleur-diplome: #803329;
+}
+
+.grimoire [data-diplome="elementaliste"] { --couleur-diplome: #285d56; }
+.grimoire [data-diplome="alchimiste"] { --couleur-diplome: #753b57; }
+.grimoire [data-diplome="sorcier"] { --couleur-diplome: #33486e; }
+
+.grimoire-carte-diplome {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 3.8rem;
+    padding: clamp(0.42rem, 1.15vw, 0.7rem);
+    border: 1px solid #aa774d70;
+    border-radius: 0.3rem;
+    background: #fff0cc26;
+    color: var(--encre);
+    font: inherit;
+    text-align: left;
+}
+
+button.grimoire-carte-diplome {
+    border-color: var(--couleur-diplome);
+    background: #fff0cc;
+    box-shadow: inset 0 0 0 1px #fffaf0a0, 0 0.13rem 0.5rem #5a331f26;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button.grimoire-carte-diplome:hover {
+    background: #fff3d3;
+}
+
+.grimoire-sceau-diplome {
+    display: grid;
+    place-items: center;
+    width: clamp(2rem, 5vw, 2.85rem);
+    aspect-ratio: 1;
+    border: 3px double #f1d8ae;
+    border-radius: 50%;
+    background: var(--couleur-diplome);
+    color: #fff0c8;
+    box-shadow: 0 0 0 1px var(--couleur-diplome);
+    font: 700 clamp(1rem, 3vw, 1.4rem)/1 Georgia, serif;
+}
+
+.grimoire-carte-diplome .grimoire-sceau-diplome {
+    position: relative;
+}
+
+div.grimoire-carte-diplome .grimoire-sceau-diplome {
+    opacity: 0.55;
+}
+
+.grimoire-coche-diplome {
+    position: absolute;
+    inset-inline-start: -0.46rem;
+    inset-block-end: -0.22rem;
+    display: grid;
+    place-items: center;
+    width: 1.07rem;
+    height: 1.07rem;
+    border: 1px solid #fff3d4;
+    border-radius: 50%;
+    background: #286343;
+    color: #fff7dd;
+    font: 700 0.72rem/1 Arial, sans-serif;
+}
+
+.grimoire-texte-diplome {
+    display: grid;
+    gap: 0.18rem;
+    line-height: 1.28;
+}
+
+.grimoire-texte-diplome strong {
+    color: var(--couleur-diplome);
+    font: 700 clamp(1rem, 1.8vw, 1.2rem)/1.16 var(--titre);
+}
+
+div.grimoire-carte-diplome .grimoire-texte-diplome strong {
+    color: #624431;
+}
+
+.grimoire-condition-diplome {
+    font-size: 0.89rem;
+}
+
+.grimoire .grimoire-page .grimoire-runes h3 {
+    margin: 0.35rem 0 0.18rem;
+}
+
+.grimoire .grimoire-page .grimoire-instruction-runes {
+    margin-bottom: 0.45rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.grimoire-planche-runes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-planche-elements {
+    width: min(100%, 13.5rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grimoire-planche-elements + .grimoire-planche-elements {
+    margin-top: 0.25rem;
+}
+
+.grimoire-vignette-rune,
+.grimoire-case-rune-libre {
+    min-height: 44px;
+    border: 1px solid #aa774d;
+    border-radius: 0.25rem;
+}
+
+.grimoire-vignette-rune {
+    display: grid;
+    width: 100%;
+    place-items: center;
+    padding: 0.2rem;
+    background: #fff0cc65;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.grimoire-vignette-rune:hover {
+    border-color: #784329;
+    background: #ffedc5;
+}
+
+.grimoire-vignette-rune .labo-cadre-losange {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.grimoire-cercles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.3rem, 1vw, 0.7rem);
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-cercles li {
+    min-height: clamp(5rem, 9.5vw, 7.5rem);
+    border: 1px solid #aa774d;
+    border-radius: 0.3rem;
+}
+
+.grimoire-vignette-cercle {
+    display: grid;
+    place-content: center;
+    place-items: center;
+    gap: 0.2rem;
+    padding: 0.3rem 0.15rem;
+    background: #fff0cc65;
+    color: #542b1b;
+    font: 700 clamp(0.8rem, 1.5vw, 1.02rem)/1.2 var(--titre);
+    text-align: center;
+}
+
+.grimoire-case-rune-libre,
+.grimoire-cercles .grimoire-case-cercle-libre {
+    border-color: #98714c45;
+    background: #8c563606;
+    box-shadow: inset 0 0.15rem 0.42rem #854d2912;
+}
+
+.grimoire-cercle-runique svg {
+    display: block;
+    width: clamp(2.9rem, 7vw, 4.65rem);
+    fill: none;
+    stroke: #7d4326;
+    stroke-width: 1.5;
+}
+
+.grimoire-cercle-runique .grimoire-sommet {
+    fill: #7d4326;
+}
+
+.grimoire-planche-sorts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.28rem, 0.8vw, 0.65rem);
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-case-vide {
+    min-height: clamp(5.2rem, 11vw, 7.5rem);
+    border: 1px solid #98714c45;
+    border-radius: 0.3rem;
+    background: #8c563606;
+    box-shadow: inset 0 0.15rem 0.42rem #854d2912;
+}
+
+.grimoire-fiche-rune {
+    width: min(100% - 1.25rem, 23rem);
+}
+
+.grimoire-texte-rune {
+    display: grid;
+    gap: 0.38rem;
+    padding: clamp(0.85rem, 3vw, 1.25rem) var(--grimoire-marge-fiche);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.grimoire-famille-rune-fiche {
+    color: #6d442b;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.grimoire-parchemins {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.45rem, 1.4vw, 0.85rem);
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-vignette-parchemin {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 0.28rem;
+    width: 100%;
+    height: 100%;
+    padding: clamp(0.3rem, 1.1vw, 0.8rem);
+    border: 1px solid #aa774d;
+    border-radius: 0.3rem;
+    background: #fff0cc65;
+    color: #542b1b;
+    cursor: pointer;
+    font: 700 clamp(0.9rem, 1.65vw, 1.14rem)/1.17 var(--titre);
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+}
+
+.grimoire-vignette-parchemin:hover {
+    background: #ffedc5;
+    box-shadow: 0 0.12rem 0.4rem #59331f35;
+}
+
+.grimoire-vignette-parchemin[data-ouvert="oui"] {
+    border-color: #537865;
+}
+
+.grimoire-vignette-parchemin-visuel {
+    width: min(100%, clamp(5.1rem, 8vw, 7.2rem));
+}
+
+.grimoire-vignette-parchemin-visuel .mystere-cachet-magique {
+    font-size: 1.3rem;
+}
+
+.grimoire-nom-parchemin {
+    align-self: center;
+    text-wrap: balance;
+}
+
+.grimoire-etat-parchemin {
+    min-height: 1.17em;
+    color: #65412e;
+    font-size: 0.82rem;
+}
+
+.grimoire-parchemin-contenu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: clamp(0.75rem, 2.5vw, 1.4rem);
+    padding: clamp(0.8rem, 3vw, 1.4rem) var(--grimoire-marge-fiche);
+    line-height: 1.45;
+}
+
+.grimoire-parchemin-notes h3 {
+    margin-bottom: 0.35rem;
+    color: #622e1c;
+    font: 700 1.17rem/1.2 var(--titre);
+}
+
+.grimoire-parchemin-contenu a {
+    color: #71341e;
+    font-weight: 700;
+    text-underline-offset: 0.18em;
+}
+
+.grimoire-parchemin-visuel {
+    width: min(100%, 16rem);
+    justify-self: center;
+}
+
+.grimoire-parchemin-visuel .mystere-action-parchemin {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+}
+
+.grimoire-formule-parchemin {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-weight: 700;
+}
+
+:is(.grimoire-formule-parchemin, .grimoire-formulaire-diplome) :is(input, button) {
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #955631;
+    border-radius: 0.28rem;
+    font: inherit;
+}
+
+:is(.grimoire-formule-parchemin, .grimoire-formulaire-diplome) input {
+    width: 100%;
+    min-width: 0;
+    background: #fff9e7;
+    color: var(--encre);
+}
+
+.grimoire-formule-parchemin button,
+.grimoire-telecharger-diplome {
+    justify-self: start;
+    background: #713e2b;
+    color: #fff1d2;
+    cursor: pointer;
+}
+
+:is(.grimoire-retour-parchemin, .grimoire-retour-diplome):not(:empty) {
+    margin-top: 0.5rem;
+    font-weight: 700;
+}
+
+.grimoire-fiche-diplome {
+    width: min(100% - 1.25rem, 33rem);
+}
+
+.grimoire-formulaire-diplome {
+    display: grid;
+    gap: 0.45rem;
+    padding: clamp(0.8rem, 3vw, 1.4rem) var(--grimoire-marge-fiche);
+    line-height: 1.4;
+}
+
+.grimoire-formulaire-diplome label {
+    font-weight: 700;
+}
+
+.grimoire-formulaire-diplome input + label {
+    margin-top: 0.45rem;
+}
+
+.grimoire-formulaire-diplome input[type="file"] {
+    padding-inline: 0.35rem;
+}
+
+.grimoire-formulaire-diplome input::file-selector-button {
+    border: 0;
+    border-radius: 0.2rem;
+    padding: 0.35rem;
+    background: #e8c89c;
+    color: #542b1b;
+    font: inherit;
+}
+
+.grimoire-retirer-photo {
+    justify-self: start;
+    background: #fff4d6;
+    color: #713e2b;
+    cursor: pointer;
+}
+
+#grimoire-usage-photo {
+    font-size: 0.9rem;
+}
+
+.grimoire-formulaire-diplome .grimoire-telecharger-diplome {
+    margin-top: 0.35rem;
+    font-weight: 700;
+}
+
+.grimoire-formulaire-diplome button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.grimoire-portrait {
+    display: block;
+    width: min(62%, 12rem);
+    height: auto;
+    margin: 0 auto 0.65rem;
+    border: 1px solid #a17247;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.23rem 0.65rem #59331f35;
+}
+
+.grimoire .grimoire-page .grimoire-accomplissement {
+    color: #64301d;
+    font-weight: 700;
+}
+
+.grimoire-rendez-vous {
+    margin: 0.35rem 0 0.45rem;
+    padding: 0;
+    list-style: none;
+}
+
+.grimoire-rendez-vous li {
+    display: grid;
+    grid-template-columns: minmax(0, 6.2rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.48rem 0;
+    border-bottom: 1px dotted #9e6d43;
+    line-height: 1.32;
+}
+
+.grimoire-rendez-vous time {
+    color: #71341e;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.grimoire-rendez-vous small {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.88rem;
+}
+
+.grimoire .grimoire-action {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    color: #71341e;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.grimoire-feuillet {
+    position: absolute;
+    z-index: 1;
+    top: 4.3%;
+    right: 6%;
+    bottom: 5.2%;
+    width: 44%;
+    border-radius: 0.2rem;
+    background:
+        linear-gradient(90deg, #82431045, transparent 15%, transparent 85%, #a9653555),
+        #ead1a2 url('../Images/labo-fond-parchemin.webp') center / cover;
+    box-shadow: inset 0 0 1.7rem #87572d70, 0 0.5rem 1.15rem #4c241c6e;
+    pointer-events: none;
+    transform-origin: left center;
+}
+
+.grimoire-feuillet[data-sens="arriere"] {
+    right: auto;
+    left: 6%;
+    transform-origin: right center;
+}
+
+.grimoire-commandes {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0.55rem 0.25rem;
+    color: #ffebc4;
+}
+
+.grimoire-commandes button {
+    min-height: 48px;
+    padding: 0.5rem clamp(0.45rem, 2vw, 1.25rem);
+    border: 1px solid #b57d49;
+    border-radius: 0.35rem;
+    background: linear-gradient(#714430, #462718);
+    color: #fff0d0;
+    cursor: pointer;
+    font: 700 clamp(0.82rem, 2vw, 1rem)/1.2 Georgia, serif;
+    touch-action: manipulation;
+}
+
+.grimoire-commandes button:hover:not([aria-disabled="true"]) {
+    background: #885136;
+}
+
+.grimoire-commandes button[aria-disabled="true"] {
+    opacity: 0.62;
+    cursor: default;
+}
+
+.grimoire-commandes button:focus-visible {
+    outline: 2px solid #ffdf97;
+    outline-offset: 3px;
+}
+
+.grimoire-precedente { justify-self: start; }
+.grimoire-suivante { justify-self: end; }
+
+.grimoire-pagination {
+    display: grid;
+    justify-items: center;
+    padding-top: 0.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.grimoire-pagination a {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    color: #ffe4b4;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+@media (min-width: 761px) {
+    .grimoire-livre {
+        margin-inline: 3rem;
+    }
+
+    .grimoire-commandes {
+        order: 1;
+        margin: 0.25rem 0 0;
+    }
+
+    .grimoire-commandes button {
+        position: absolute;
+        top: 45%;
+        min-width: 44px;
+        padding: 0;
+        font-size: 1.55rem;
+    }
+
+    .grimoire-precedente { left: 0; }
+    .grimoire-suivante { right: 0; }
+    .grimoire-libelle { display: none; }
+    .grimoire-pagination { grid-column: 2; }
+}
+
+@media (max-width: 760px) {
+    .grimoire-salle {
+        width: min(100% - 0.9rem, 32rem);
+        padding-block: 0.45rem 1.4rem;
+    }
+
+    .grimoire .grimoire-retour {
+        margin-left: 0.5rem;
+    }
+
+    .grimoire h1 {
+        margin-bottom: 0.2rem;
+    }
+
+    .grimoire-livre {
+        grid-template-columns: minmax(0, 1fr);
+        block-size: clamp(33rem, 127vw, 39rem);
+        padding: 2.15rem 8.5% 2.05rem 12%;
+        background-image: url('../Images/grimoire-page.webp');
+        perspective: none;
+    }
+
+    .grimoire .grimoire-page,
+    .grimoire .grimoire-page.grimoire-page-droite {
+        padding: 0;
+    }
+
+    .grimoire-feuillet,
+    .grimoire-feuillet[data-sens="arriere"] {
+        inset: 4.5% 2% 5.5% 9%;
+        width: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .grimoire-parchemin-contenu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grimoire-fiche-parchemin[data-ouvert="non"] .grimoire-parchemin-visuel {
+        display: none;
+    }
+}

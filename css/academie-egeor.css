@@ -1,0 +1,270 @@
+.academie {
+    --encre: #311a0f;
+    --or: #dfab61;
+    --parchemin: #f3d9a8;
+    --titre: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    padding-top: 93px;
+    font-family: Georgia, serif;
+    text-align: left;
+    background: radial-gradient(ellipse at 50% 45%, #412719, #19110d 75%);
+    color: #f7e5c4;
+}
+
+.academie h1 {
+    margin: 0.8rem 0 1.15rem;
+    font: 700 clamp(3rem, 6.5vw, 6rem)/0.96 var(--titre);
+    letter-spacing: -0.045em;
+    color: #fff0cf;
+    text-shadow: 0 3px 14px #150b06;
+}
+
+.academie a:focus-visible {
+    outline: 3px solid #fff0ce;
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .academie {
+        padding-top: 81px;
+    }
+}
+
+@media (max-width: 700px) {
+    .academie h1 {
+        font-size: clamp(2.5rem, 10vw, 4.5rem);
+    }
+}
+
+.academie-accueil {
+    --academie-decor: url('../Images/academie-accueil-illustre.webp');
+    padding-bottom: clamp(0.7rem, 2.4vw, 2rem);
+    background: radial-gradient(ellipse at 50% 33%, #472919, #21140e 64%, #130d09);
+}
+
+.academie .academie-entree {
+    max-width: none;
+    padding: clamp(0.42rem, 1.1vw, 0.85rem) 0.9rem 0;
+    scroll-margin-top: 6rem;
+}
+
+.academie-intro {
+    margin-bottom: clamp(0.4rem, 1vw, 0.75rem);
+    text-align: center;
+}
+
+.academie .academie-intro h1 {
+    margin: 0 0 0.2rem;
+    color: #ffe3af;
+    font-size: clamp(1.95rem, 3.8vw, 3.85rem);
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.academie-intro p {
+    color: #f2cf95;
+    font-size: clamp(0.92rem, 1.55vw, 1.22rem);
+    font-style: italic;
+}
+
+.academie-scene {
+    margin-inline: auto;
+}
+
+.academie-activites {
+    display: grid;
+    list-style: none;
+}
+
+.academie-activites > li {
+    min-width: 0;
+    scroll-margin-top: 6rem;
+}
+
+.academie-objet {
+    display: grid;
+    height: 100%;
+    border-radius: 0.35rem;
+    color: #fff0c8;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+
+.academie .academie-objet:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -2px;
+}
+
+.academie-nom-activite {
+    display: grid;
+    min-height: 2.85rem;
+    place-items: center;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid #d3a15e;
+    border-radius: 0.7rem;
+    background: linear-gradient(180deg, #512b17, #2d160d);
+    box-shadow: inset 0 0 0 2px #8852347f, 0 0.16rem 0.6rem #150a05b3;
+    font: 700 clamp(0.9rem, 1.55vw, 1.22rem)/1.16 var(--titre);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.academie-objet:is(:hover, :focus-visible) .academie-nom-activite {
+    border-color: #ffe0a0;
+    background: linear-gradient(180deg, #784723, #442012);
+}
+
+.academie-illustration-hibou {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 701px) {
+    .academie-scene {
+        --academie-rang-boutons: 3.25rem;
+        --academie-marge-basse: 0.4rem;
+        position: relative;
+        width: min(100%, 94rem);
+        width: min(100%, clamp(42rem, calc((100svh - 17rem) * 2.87), 94rem));
+        padding-bottom: calc(var(--academie-rang-boutons) + var(--academie-marge-basse));
+        border: 1px solid #986738;
+        border-radius: 0.7rem;
+        background: linear-gradient(#2f1e15, #21130d);
+        box-shadow: 0 0.45rem 1.6rem #120903c9;
+    }
+
+    .academie-scene::before {
+        content: '';
+        display: block;
+        aspect-ratio: 1536 / 534;
+        border-radius: 0.7rem 0.7rem 0 0;
+        background:
+            linear-gradient(180deg, #1d100952, transparent 12%, transparent 91%, #2f1e15),
+            var(--academie-decor) center 43% / 100% auto no-repeat;
+    }
+
+    .academie-activites {
+        position: absolute;
+        inset: 0 0.85% var(--academie-marge-basse);
+        grid-template-columns: 26fr 21fr 23fr 30fr;
+        grid-template-rows: 30% 1fr;
+    }
+
+    .academie-activites > li:not(.academie-hibou) {
+        grid-row: 2;
+    }
+
+    .academie-objet {
+        align-content: end;
+        padding-inline: clamp(0.25rem, 1vw, 0.8rem);
+    }
+
+    .academie-objet:is(:hover, :focus-visible) {
+        background: radial-gradient(ellipse at 50% 54%, #ffce8336, transparent 66%);
+    }
+
+    .academie-objet-image {
+        display: none;
+    }
+
+    .academie-hibou {
+        position: absolute;
+        z-index: 2;
+        /* Le rebord du meuble est à 47,6 % de la hauteur du décor visible. */
+        inset-block-start: calc((100% - var(--academie-rang-boutons)) * 0.476);
+        inset-inline-start: 69%;
+        width: clamp(5.3rem, 11.6%, 11rem);
+        transform: translate(-50%, -100%);
+    }
+
+    .academie-objet-hibou {
+        padding: 0;
+    }
+
+    .academie-illustration-hibou {
+        filter: brightness(0.86) saturate(0.88) drop-shadow(0 0.1rem 0.14rem #140c08b3);
+    }
+
+    .academie-objet-hibou .academie-nom-activite {
+        min-height: 2rem;
+        margin-bottom: 0.4rem;
+        font-size: clamp(0.76rem, 1.15vw, 1rem);
+    }
+}
+
+@media (min-width: 701px) and (max-height: 650px) {
+    .academie .academie-intro h1 {
+        font-size: clamp(2rem, 3.5vw, 2.85rem);
+    }
+}
+
+@media (max-width: 700px) {
+    .academie .academie-intro h1 {
+        font-size: clamp(1.83rem, 7.2vw, 3.35rem);
+    }
+
+    .academie-scene {
+        max-width: 32rem;
+    }
+
+    .academie-activites {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.45rem, 2vw, 0.8rem);
+    }
+
+    .academie-epreuve { --position-objet: 1.4% 55%; }
+    .academie-laboratoire { --position-objet: 32% 59%; }
+    .academie-mystere { --position-objet: 61% 58%; }
+    .academie-grimoire { --position-objet: 96% 57%; }
+
+    .academie-objet {
+        overflow: hidden;
+        grid-template-rows: 1fr auto;
+        border: 1px solid #b07f47;
+        background: #2e1b10;
+        box-shadow: 0 0.17rem 0.5rem #120903a6;
+    }
+
+    .academie-objet-image {
+        display: block;
+        height: clamp(4.5rem, 30vw, 9.5rem);
+        height: clamp(4.5rem, min(30vw, calc((100svh - 17.5rem) / 2)), 9.5rem);
+        background:
+            linear-gradient(180deg, transparent 69%, #1b0e0880),
+            var(--academie-decor) var(--position-objet) / 400% auto no-repeat;
+    }
+
+    .academie-nom-activite {
+        border: 0;
+        border-top: 1px solid #bd8b52;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .academie-hibou {
+        grid-column: 1 / -1;
+    }
+
+    .academie-objet-hibou {
+        grid-template-columns: 5rem minmax(0, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        min-height: 3.5rem;
+        padding-inline: 0.65rem;
+        background: linear-gradient(100deg, #4a2d1c, #2d160d);
+    }
+
+    .academie-illustration-hibou {
+        order: -1;
+    }
+
+    .academie-objet-hibou .academie-nom-activite {
+        border: 0;
+        background: none;
+    }
+
+    .academie-objet-hibou:is(:hover, :focus-visible) {
+        background: linear-gradient(100deg, #784723, #442012);
+    }
+}

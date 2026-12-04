@@ -1,0 +1,703 @@
+.mystere-egeor {
+    --mystere-encre: #43241a;
+    --mystere-liseret: #a66d3f;
+    --mystere-papier: url('../Images/labo-fond-parchemin.webp');
+    color: var(--mystere-encre);
+}
+
+.mystere-egeor [hidden] {
+    display: none !important;
+}
+
+.mystere-largeur {
+    width: min(100% - 2rem, 66rem);
+    margin-inline: auto;
+}
+
+.mystere-entete {
+    display: grid;
+    align-items: end;
+    min-height: 15rem;
+    padding-block: 1.4rem 1.9rem;
+    background: linear-gradient(90deg, #21120cf5 12%, #21120cd6 60%, #21120c56),
+        #28190f url('../Images/academie-egeor-laboratoire.webp') center 53% / cover no-repeat;
+    color: #ffe8b5;
+}
+
+.mystere-liens,
+.mystere-titre-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.2rem;
+}
+
+.mystere-liens a {
+    color: #fff1cd;
+}
+
+.mystere-entete .mystere-liens {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+}
+
+.mystere-entete h1 {
+    margin-block: 0.8rem 0.4rem;
+    color: #ffe9ba;
+    font: 700 clamp(2.1rem, 6vw, 3.6rem)/1.08 var(--titre);
+}
+
+.mystere-entete p {
+    max-width: 39rem;
+}
+
+.mystere-contenu {
+    display: grid;
+    gap: 1.55rem;
+    padding-block: 1.5rem 2.4rem;
+}
+
+.mystere-contenu :is(section[id], article[id], fieldset[id]) {
+    scroll-margin-top: 6rem;
+}
+
+.mystere-panneau,
+.mystere-carte {
+    padding: clamp(0.9rem, 3vw, 1.45rem);
+    border: 1px solid var(--mystere-liseret);
+    border-radius: 0.35rem;
+    background: #fae3b4;
+}
+
+.mystere-panneau {
+    background: linear-gradient(#fff1d2e8, #fff1d2cc), var(--mystere-papier) center / cover;
+    box-shadow: 0 0.3rem 0.8rem #482d2024;
+}
+
+.mystere-contenu :is(.mystere-panneau, .mystere-dialogue) > p {
+    color: var(--mystere-encre);
+}
+
+.mystere-contenu :is(h2, h3, h4, legend) {
+    color: #593022;
+    font-family: var(--titre);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.mystere-contenu h2 {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+}
+
+.mystere-contenu h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.32rem;
+}
+
+.mystere-titre-section {
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.mystere-titre-section h2 {
+    margin-bottom: 0;
+}
+
+.mystere-contenu a {
+    color: #6a351f;
+    font-weight: 700;
+    text-underline-offset: 0.18em;
+}
+
+.mystere-catalogue .mystere-titre-section :is(h2, a) {
+    color: #fff1cd;
+}
+
+.mystere-sceau-parchemins {
+    margin-bottom: 0.8rem;
+}
+
+.mystere-formule {
+    margin-top: 0.9rem;
+}
+
+.mystere-formule label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-weight: 700;
+}
+
+.mystere-champ-formule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.mystere-champ-formule input {
+    flex: 1 1 15rem;
+    min-width: 0;
+    max-width: 26rem;
+    min-height: 2.8rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--mystere-liseret);
+    border-radius: 0.3rem;
+    background: #fff9e7;
+    color: var(--mystere-encre);
+    font: inherit;
+}
+
+.mystere-contenu .mystere-bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.8rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #6e3421;
+    border-radius: 0.3rem;
+    background: #793b28;
+    color: #fff3d4;
+    font: 700 1rem/1.3 Georgia, serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mystere-contenu .mystere-bouton:hover {
+    background: #572818;
+}
+
+.mystere-egeor :is(a, button, input, label):focus-visible {
+    outline: 2px solid #236854;
+    outline-offset: 3px;
+}
+
+.mystere-retour:not(:empty) {
+    margin-top: 0.55rem;
+    font-weight: 700;
+}
+
+.mystere-cartes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.mystere-carte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mystere-carte[data-ouvert="oui"] {
+    border-color: #537865;
+}
+
+.mystere-carte-entete {
+    display: grid;
+    grid-template-columns: clamp(3.55rem, 13vw, 5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mystere-portrait {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #a3693c;
+    border-radius: 50%;
+    background: #edc887 var(--mystere-papier) center / 130% auto no-repeat;
+}
+
+.mystere-portrait img,
+.mystere-recipient-visuel img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mystere-image-parchemin-integre {
+    mask-image: radial-gradient(circle closest-side, #000 65%, transparent 98%);
+}
+
+.mystere-etat {
+    margin-top: 0.3rem;
+    color: #714528;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.mystere-carte[data-ouvert="oui"] .mystere-etat {
+    color: #245c49;
+}
+
+.mystere-cadre-parchemin {
+    width: min(100%, 22rem);
+    margin: auto auto 0;
+    padding-top: 0.85rem;
+}
+
+.mystere-cadre-parchemin > a {
+    display: grid;
+    text-decoration: none;
+}
+
+.mystere-action-parchemin {
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    font-size: 0.875rem;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.mystere-gravure svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mystere-hibou p {
+    max-width: 43rem;
+    margin-bottom: 0.6rem;
+}
+
+.mystere-potion {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+}
+
+.mystere-potion fieldset {
+    width: 100%;
+    min-width: 0;
+    padding: 0.7rem 0.85rem 0.85rem;
+    border: 1px solid #b78a5b;
+    border-radius: 0.3rem;
+}
+
+.mystere-potion legend {
+    padding-inline: 0.25rem;
+    font-size: 1.18rem;
+}
+
+.mystere-options,
+.mystere-recipients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.mystere-quantites,
+.mystere-recipients {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mystere-options label,
+.mystere-recipient {
+    min-height: 2.75rem;
+    border: 1px solid #b78a5b;
+    border-radius: 0.25rem;
+    background: #fff2d1;
+    cursor: pointer;
+}
+
+.mystere-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.55rem;
+}
+
+.mystere-potion label:has(input:checked) {
+    border-color: #376957;
+    box-shadow: inset 0 0 0 1px #376957;
+    background: #e7edce;
+}
+
+.mystere-potion input[type="radio"] {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #356b55;
+}
+
+.mystere-recipient {
+    position: relative;
+    display: grid;
+    align-content: start;
+    padding: 0.4rem 0.35rem;
+    text-align: center;
+}
+
+.mystere-recipient input {
+    position: absolute;
+    z-index: 1;
+    top: 0.45rem;
+    left: 0.45rem;
+}
+
+.mystere-recipient-visuel {
+    position: relative;
+    width: min(100%, 12rem);
+    margin-inline: auto;
+}
+
+.mystere-gravure {
+    position: absolute;
+    top: var(--mystere-gravure-haut, 55%);
+    left: var(--mystere-gravure-gauche, 50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--mystere-gravure-largeur, 46%);
+    transform: translate(-50%, -50%);
+    color: #482610;
+    filter: drop-shadow(0 1px 0 #f6d391b3);
+}
+
+.mystere-gravure svg {
+    width: 27%;
+}
+
+.mystere-recipient-coupelle { --mystere-gravure-haut: 57%; }
+.mystere-recipient-marmite { --mystere-gravure-haut: 60%; }
+.mystere-recipient-casserole {
+    --mystere-gravure-haut: 61%;
+    --mystere-gravure-gauche: 36.5%;
+    --mystere-gravure-largeur: 42%;
+}
+
+.mystere-recipient-nom {
+    margin-block: 0.25rem 0.1rem;
+    font-weight: 700;
+}
+
+.mystere-dialogue {
+    position: fixed;
+    width: min(100% - 1rem, 42rem);
+    max-height: 92dvh;
+    margin: auto;
+    padding: clamp(0.75rem, 3vw, 1.4rem);
+    overflow: auto;
+    border: 2px solid #a3693c;
+    border-radius: 0.45rem;
+    background: #fae3b4;
+    color: var(--mystere-encre);
+    text-align: left;
+    box-shadow: 0 0.8rem 2.4rem #1c0c08a8;
+}
+
+.mystere-dialogue::backdrop {
+    background: #200f0bd4;
+}
+
+.mystere-choix-preparation {
+    margin-bottom: 0.55rem;
+    font-weight: 700;
+}
+
+.mystere-message-potion {
+    margin-top: 0.6rem;
+}
+
+.mystere-actions-potion {
+    margin-top: 0.7rem;
+}
+
+.mystere-scene-potion {
+    --mystere-ciel: linear-gradient(#85a8bf, #f8d896 65%, #d99265);
+    --mystere-hauteur-astre: 56%;
+    --mystere-position-astre: 30%;
+    position: relative;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid #a3693c;
+    border-radius: 0.35rem;
+    background: radial-gradient(ellipse at 60% 48%, transparent 28%, #24150c66),
+        #2f1e15 url('../Images/labo-salle-egeor.webp') right 43% / 158% auto no-repeat;
+}
+
+.mystere-scene-potion[data-heure="midi"] {
+    --mystere-ciel: linear-gradient(#3879a7, #8dd0d6 68%, #d8e8b3);
+    --mystere-hauteur-astre: 22%;
+    --mystere-position-astre: 52%;
+}
+
+.mystere-scene-potion[data-heure="crepuscule"] {
+    --mystere-ciel: linear-gradient(#51476f, #a7586a 49%, #f5a85c 76%, #684463);
+    --mystere-hauteur-astre: 73%;
+    --mystere-position-astre: 70%;
+}
+
+.mystere-scene-potion[data-heure="minuit"] {
+    --mystere-ciel: linear-gradient(#19233f, #303e69 58%, #426983);
+    --mystere-hauteur-astre: 28%;
+    --mystere-position-astre: 60%;
+    --mystere-etoiles: radial-gradient(circle at 23% 29%, #fff2ca 0 1.2%, transparent 2%),
+        radial-gradient(circle at 80% 47%, #f4e3b8 0 1%, transparent 1.8%),
+        radial-gradient(circle at 38% 62%, #fff2ca 0 0.8%, transparent 1.5%),
+        radial-gradient(circle at 50% 16%, #f4e3b8 0 0.8%, transparent 1.55%);
+}
+
+.mystere-vitrail {
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    right: 12%;
+    width: 25%;
+    height: 52%;
+    overflow: hidden;
+    border: clamp(3px, 0.75vw, 7px) double #80563a;
+    border-radius: 52% 52% 5% 5% / 33% 33% 4% 4%;
+    background-image: var(--mystere-etoiles, none), var(--mystere-ciel);
+    box-shadow: 0 0 0 2px #30201b, 0 0.2rem 0.65rem #231510a8;
+}
+
+.mystere-vitrail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 32%, #463246c9 33% 35%, transparent 36% 64%,
+        #463246c9 65% 67%, transparent 68%),
+        repeating-linear-gradient(45deg, transparent 0 14%, #4f385980 14.5% 16%, transparent 16.5% 28%),
+        repeating-linear-gradient(-45deg, transparent 0 14%, #4f385980 14.5% 16%, transparent 16.5% 28%);
+    box-shadow: inset 0 0 0.7rem #34202e75;
+}
+
+.mystere-vitrail-astre {
+    position: absolute;
+    top: var(--mystere-hauteur-astre);
+    left: var(--mystere-position-astre);
+    width: 26%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff3ad;
+    box-shadow: 0 0 0.55rem #fff0ae9c;
+}
+
+.mystere-scene-potion[data-heure="minuit"] .mystere-vitrail-astre {
+    background: transparent;
+    box-shadow: inset -0.38rem -0.15rem 0 #f7ebbf;
+    transform: translate(-50%, -50%) rotate(18deg);
+}
+
+.mystere-egeor-potion {
+    position: absolute;
+    z-index: 2;
+    bottom: 1%;
+    left: 1%;
+    width: 54%;
+    aspect-ratio: 1;
+    background: url('../Images/labo-egeor-poses-chauve.webp') center / 300% 100% no-repeat;
+    filter: drop-shadow(0 3px 4px #251409aa);
+    transform-origin: 50% 90%;
+}
+
+.mystere-pot-scene {
+    position: absolute;
+    z-index: 3;
+    bottom: 3%;
+    left: 54.5%;
+    width: 36%;
+    aspect-ratio: 1;
+}
+
+.mystere-pot-scene .mystere-recipient-visuel {
+    display: block;
+    width: 100%;
+    filter: drop-shadow(0 4px 4px #20130ca1);
+}
+
+.mystere-pot-scene:is(.mystere-recipient-coupelle, .mystere-recipient-casserole) {
+    --mystere-haut-bulles: 39%;
+}
+
+.mystere-pot-scene.mystere-recipient-coupelle {
+    bottom: -3%;
+}
+
+.mystere-pot-scene.mystere-recipient-marmite {
+    left: 56%;
+    width: 33%;
+    --mystere-haut-bulles: 15%;
+}
+
+.mystere-pot-scene.mystere-recipient-casserole {
+    bottom: 0;
+    --mystere-centre-bulles: 36.5%;
+}
+
+.mystere-bulles-potion,
+.mystere-eclat-potion {
+    position: absolute;
+    top: var(--mystere-haut-bulles, 24%);
+    left: var(--mystere-centre-bulles, 50%);
+    width: 52%;
+    height: 52%;
+    transform: translate(-50%, -83%);
+    pointer-events: none;
+}
+
+.mystere-bulles-potion i {
+    position: absolute;
+    bottom: 15%;
+    left: var(--mystere-depart, 42%);
+    width: 11%;
+    aspect-ratio: 1;
+    border: 1px solid #ffd69d;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 33%, #fff0c8 2%, #f3934680 28%, #b658345e 80%);
+    opacity: 0;
+}
+
+.mystere-bulles-potion i:nth-child(2) { --mystere-depart: 63%; --mystere-attente: 240ms; }
+.mystere-bulles-potion i:nth-child(3) { --mystere-depart: 21%; --mystere-attente: 470ms; }
+
+.mystere-scene-potion[data-etape="preparation"] .mystere-bulles-potion i {
+    animation: mystere-bulle-monte 860ms var(--mystere-attente, 0ms) linear infinite;
+}
+
+@keyframes mystere-bulle-monte {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    25% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-360%) scale(1.3); }
+}
+
+.mystere-eclat-potion {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff4bbdb, #ec904c90 42%, transparent 71%);
+    opacity: 0;
+}
+
+.mystere-nuage-suie {
+    position: absolute;
+    z-index: 4;
+    left: 32%;
+    bottom: 23%;
+    width: 55%;
+    aspect-ratio: 1.6;
+    background: radial-gradient(ellipse at 31% 49%, #3b3033db 11%, transparent 49%),
+        radial-gradient(ellipse at 53% 37%, #65544de0 16%, transparent 54%),
+        radial-gradient(ellipse at 72% 68%, #2e2529e6 12%, transparent 52%);
+    opacity: 0;
+}
+
+.mystere-scene-potion[data-etape="echec"] .mystere-egeor-potion {
+    background-position: right center;
+    animation: mystere-egeor-sursaute 410ms ease-out both;
+}
+
+.mystere-scene-potion[data-etape="echec"] .mystere-eclat-potion {
+    animation: mystere-eclat-bref 360ms ease-out both;
+}
+
+.mystere-scene-potion[data-etape="echec"] .mystere-nuage-suie {
+    animation: mystere-bouffee-suie 900ms ease-out both;
+}
+
+@keyframes mystere-egeor-sursaute {
+    24% { transform: translate(-3%, -4%) rotate(-5deg); }
+    65% { transform: rotate(2deg); }
+}
+
+@keyframes mystere-eclat-bref {
+    18% { opacity: 0.95; }
+    100% { opacity: 0; transform: translate(-50%, -83%) scale(1.7); }
+}
+
+@keyframes mystere-bouffee-suie {
+    0% { opacity: 0; transform: translateX(25%) scale(0.3); }
+    21% { opacity: 0.94; }
+    100% { opacity: 0; transform: translate(-17%, -15%) scale(1.31); }
+}
+
+.mystere-reussite {
+    text-align: center;
+}
+
+.mystere-reussite h2 {
+    text-transform: uppercase;
+}
+
+.mystere-flacon-reussite {
+    display: grid;
+    justify-items: center;
+    margin-block: 0.6rem;
+    padding-block: 0.25rem;
+    border-radius: 0.3rem;
+    background: radial-gradient(ellipse at 50% 61%, #753723 4%, #3a1c17 59%, #251310);
+}
+
+.mystere-flacon-reussite img {
+    display: block;
+    width: min(72%, 16rem);
+    height: auto;
+    filter: drop-shadow(0 0 0.9rem #f27b38a6);
+}
+
+.mystere-reussite[open] .mystere-flacon-reussite img {
+    animation: mystere-reveler-flacon 620ms ease-out both;
+}
+
+@keyframes mystere-reveler-flacon {
+    from { opacity: 0; transform: translateY(8%) scale(0.93); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 650px) {
+    .mystere-options:not(.mystere-quantites) {
+        grid-template-columns: 1fr;
+    }
+
+    .mystere-cartes {
+        gap: 0.5rem;
+    }
+
+    .mystere-carte {
+        padding: 0.6rem;
+        overflow-wrap: anywhere;
+    }
+
+    .mystere-carte-entete {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.45rem;
+    }
+
+    .mystere-carte-entete .mystere-portrait {
+        width: 3.5rem;
+    }
+
+    .mystere-carte h3 {
+        font-size: clamp(1.06rem, 3.7vw, 1.28rem);
+    }
+
+    .mystere-carte p {
+        line-height: 1.45;
+    }
+
+    .mystere-quantites,
+    .mystere-recipients {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mystere-champ-formule :is(input, button) {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mystere-scene-potion *,
+    .mystere-reussite[open] .mystere-flacon-reussite img {
+        animation: none !important;
+    }
+}

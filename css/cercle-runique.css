@@ -1,0 +1,204 @@
+.labo-cercle {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    isolation: isolate;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff4d5, #eed4a2 76%, #d2a569);
+    box-shadow: inset 0 0 0 2px #9a5d34, inset 0 0 0 6px #f4d296, inset 0 0 0 8px #ad7548;
+}
+
+.labo-cercle::before {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border: 1px solid #ac7852;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.labo-connecteur {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--longueur);
+    height: 2px;
+    background: #9c5836;
+    transform: translateY(-50%) rotate(var(--angle));
+    transform-origin: left center;
+}
+
+.labo-emplacement {
+    position: absolute;
+    z-index: 1;
+    left: var(--x);
+    top: var(--y);
+    min-width: 3.1rem;
+    min-height: 3.1rem;
+    display: grid;
+    place-items: center;
+    padding: 0.15rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: transparent;
+    color: #542817;
+    font: 700 0.825rem/1.2 Georgia, serif;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.labo-glyphe {
+    display: grid;
+    place-items: center;
+    width: 2.05rem;
+    height: 2.05rem;
+    border: 1px solid #a3693c;
+    background: #ffefc9;
+    color: #733623;
+    font: 700 1.2rem/1 Georgia, serif;
+}
+
+.labo-cadre-cercle { border-radius: 50%; }
+.labo-cadre-carre { border-radius: 0.15rem; }
+
+.labo-glyphe-cone {
+    position: relative;
+    width: 65%;
+    height: 66%;
+}
+
+.labo-glyphe-cone::before,
+.labo-glyphe-cone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.labo-glyphe-cone::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 82%, 92% 87%, 50% 17%, 8% 87%, 0 82%);
+}
+
+.labo-glyphe-cone::after {
+    top: 65%;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+:is(.labo-glyphe-convergence, .labo-glyphe-dispersion) {
+    position: relative;
+    width: 61%;
+    height: 61%;
+}
+
+.labo-fleche-radiale {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--angle-fleche, 0deg));
+}
+
+.labo-fleche-radiale:nth-child(2) { --angle-fleche: 90deg; }
+.labo-fleche-radiale:nth-child(3) { --angle-fleche: 180deg; }
+.labo-fleche-radiale:nth-child(4) { --angle-fleche: 270deg; }
+
+.labo-fleche-radiale::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 33%;
+    width: 34%;
+    height: 39%;
+}
+
+.labo-fleche-radiale::before,
+:is(.labo-glyphe-fleche-droite, .labo-glyphe-fleche-bas, .labo-glyphe-fleche-haut) {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 46%, 84% 64%, 62% 44%, 62% 100%, 38% 100%, 38% 44%, 16% 64%, 0 46%);
+}
+
+:is(.labo-glyphe-fleche-droite, .labo-glyphe-fleche-bas, .labo-glyphe-fleche-haut) {
+    width: 34%;
+    height: 59%;
+}
+
+.labo-glyphe-fleche-droite { transform: rotate(90deg); }
+.labo-glyphe-fleche-bas { transform: rotate(180deg); }
+
+.labo-glyphe-convergence .labo-fleche-radiale::before {
+    transform: rotate(180deg);
+}
+
+.labo-cadre-losange,
+.labo-cadre-triangle {
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.labo-cadre-losange::before,
+.labo-cadre-losange::after,
+.labo-cadre-triangle::before,
+.labo-cadre-triangle::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #a3693c;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.labo-cadre-losange::after,
+.labo-cadre-triangle::after {
+    inset: 2px;
+    background: #ffefc9;
+}
+
+.labo-cadre-triangle {
+    padding-top: 0.55rem;
+}
+
+.labo-cadre-triangle::before,
+.labo-cadre-triangle::after {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.labo-emplacement .labo-glyphe {
+    width: 2.85rem;
+    height: 2.85rem;
+    border-width: 2px;
+    font-size: 1.25rem;
+}
+
+.labo-libelle-emplacement {
+    position: absolute;
+    top: calc(100% + 0.12rem);
+    padding: 0.1rem 0.26rem;
+    border-radius: 0.2rem;
+    background: #fff0cc;
+    white-space: nowrap;
+}
+
+.labo-emplacement:hover .labo-glyphe,
+.labo-emplacement[data-rempli="true"] .labo-glyphe {
+    color: #24574a;
+}
+
+.labo-emplacement:hover :is(.labo-cadre-cercle, .labo-cadre-carre),
+.labo-emplacement[data-rempli="true"] :is(.labo-cadre-cercle, .labo-cadre-carre) {
+    border-color: #376957;
+    background: #e6edcd;
+}
+
+.labo-emplacement:hover :is(.labo-cadre-losange, .labo-cadre-triangle)::after,
+.labo-emplacement[data-rempli="true"] :is(.labo-cadre-losange, .labo-cadre-triangle)::after {
+    background: #e6edcd;
+}
+
+:is(.labo, .grimoire) .labo-glyphe.labo-glyphe-secondaire {
+    border-color: #3d7384;
+    background: #e4f6f7;
+    color: #24586f;
+    box-shadow: inset 0 0 0 2px #e4f6f7, inset 0 0 0 3px #548393;
+}
