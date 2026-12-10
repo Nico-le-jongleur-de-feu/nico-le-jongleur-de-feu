@@ -277,35 +277,6 @@
     aspect-ratio: auto;
 }
 
-.epreuve-consentement {
-    margin-top: 1.2rem;
-    color: #694327;
-    font-size: 0.9rem;
-}
-
-.epreuve-consentement summary {
-    cursor: pointer;
-    width: fit-content;
-}
-
-.epreuve-consentement label {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.6rem;
-}
-
-.epreuve-consentement input {
-    width: 1.2rem;
-    height: 1.2rem;
-    flex-shrink: 0;
-    accent-color: #793b28;
-}
-
-.epreuve-consentement p {
-    font-size: 0.9rem;
-}
-
 .epreuve-runes {
     display: inline-flex;
     justify-content: center;

@@ -1,7 +1,7 @@
 'use strict';
 
-const cleProgression = spectacleEldro ? clesEpreuveApprentis.eldro : clesEpreuveApprentis.solo;
-const cleStatistiques = 'academie-egeor.statistiques.v1';
+const versionEpreuve = spectacleEldro ? 'eldro' : 'solo';
+const cleProgression = clesEpreuveApprentis[versionEpreuve];
 const epreuvesDuParcours = spectacleEldro ? epreuvesApprentisEldro : epreuvesApprentis;
 const etapes = epreuvesDuParcours.flatMap((epreuve, chapitre) =>
     epreuve.questions.map(question => ({ question, chapitre }))
@@ -26,32 +26,11 @@ const texteProgression = document.querySelector('#progression-texte');
 const suiviEpreuve = document.querySelector('#suivi-epreuve');
 let progression = lireProgressionApprenti(cleProgression);
 
-function lireStockage(cle) {
-    try {
-        return JSON.parse(localStorage.getItem(cle));
-    } catch {
-        return null;
-    }
-}
-
 function sauvegarderProgression() {
     try {
         localStorage.setItem(cleProgression, JSON.stringify(progression));
     } catch {
         suiviEpreuve.textContent = 'Ce navigateur ne peut pas conserver ta progression après fermeture.';
-    }
-}
-
-function noterStatistique(indicateur, valeur = 'total') {
-    if (!progression?.statistiques) return;
-    try {
-        const statistiques = lireStockage(cleStatistiques) ?? {};
-        const compteur = statistiques[indicateur] ?? {};
-        compteur[valeur] = (compteur[valeur] ?? 0) + 1;
-        statistiques[indicateur] = compteur;
-        localStorage.setItem(cleStatistiques, JSON.stringify(statistiques));
-    } catch {
-        // La collecte est facultative et indépendante du parcours.
     }
 }
 
@@ -94,26 +73,17 @@ function afficherAccueil(focus = false) {
         ? 'Bienvenue, jeune aventurier ! Tu as vu Eldro et Egéor à l’œuvre. À ton tour de montrer ton sens de l’observation, tes connaissances, ton intelligence et ton esprit magique. Es-tu prêt à relever les quatre épreuves de l’Académie ?'
         : 'Bienvenue, jeune aventurier ! Tu souhaites rejoindre mon Académie et devenir apprenti sorcier ? Il te faudra démontrer ton sens de l’observation, tes connaissances, ton intelligence et ton esprit magique. Es-tu prêt à relever mes quatre épreuves ?';
 
-    const consentement = creerElement('details', '', 'epreuve-consentement');
-    consentement.append(creerElement('summary', 'Statistiques anonymes'));
-    const caseConsentement = creerElement('input');
-    caseConsentement.type = 'checkbox';
-    const etiquette = creerElement('label');
-    etiquette.append(caseConsentement, ' Compter mes réponses et ma progression sur cet appareil.');
-    consentement.append(etiquette, creerElement('p', 'Ce réglage est facultatif. Ces compteurs restent dans ce navigateur et ne contiennent pas ton nom.'));
-
     const commencer = boutonEpreuve('Commencer les épreuves', () => {
         progression = {
             chapitresOuverts: [],
             reponses: {},
-            profil: null,
-            statistiques: caseConsentement.checked
+            profil: null
         };
         sauvegarderProgression();
-        noterStatistique('commencees');
+        statistiquesAcademie.noterEpreuve('epreuve.debut', versionEpreuve);
         afficherParcours();
     });
-    afficherVue(titre, [creerElement('p', message), commencer, consentement], { focus });
+    afficherVue(titre, [creerElement('p', message), commencer], { focus });
 }
 
 function mettreAJourJauge(chapitre, nombreFranchies) {
@@ -229,6 +199,7 @@ function afficherQuestion(question, focus = true) {
             if (bouton.getAttribute('aria-disabled') === 'true') return;
             if (evaluee && index !== question.bonne) {
                 reponse.erreurs.push(index);
+                statistiquesAcademie.noterEpreuve('epreuve.erreur', question.id);
             } else {
                 reponse.choix = index;
             }
@@ -315,12 +286,13 @@ function terminerQuestion(question, reponse) {
     if (reponse.validee || reponse.choix === null) return;
     reponse.validee = true;
 
-    if (['appreciation', 'appreciation-eldro', 'ressenti', 'moment-prefere', 'moment-prefere-eldro', 'element'].includes(question.id)) {
-        noterStatistique(question.id, detailsDuChoix(question.choix[reponse.choix]).texte);
+    if (questionsAmeDuSorcier.includes(question)) {
+        const { evenement, detail } = statistiqueChoixAme(question, reponse.choix);
+        statistiquesAcademie.noterEpreuve(evenement, detail);
     }
-    if (epreuvesDuParcours[1].questions.includes(question)) {
-        noterStatistique('science.' + question.id, 'reponses');
-        if (!reponse.erreurs.length) noterStatistique('science.' + question.id, 'premierEssai');
+    if (question.bonne !== undefined) {
+        statistiquesAcademie.noterEpreuve('epreuve.question', question.id);
+        if (!reponse.erreurs.length) statistiquesAcademie.noterEpreuve('epreuve.premier-essai', question.id);
     }
     if (etapes.every(({ question: etape }) => progression.reponses[etape.id]?.validee)) {
         progression.profil = {
@@ -331,7 +303,7 @@ function terminerQuestion(question, reponse) {
             date: new Date().toISOString(),
             activitesDebloquees: ['laboratoire-runique', 'grimoire-egeor', 'mystere-egeor']
         };
-        noterStatistique('terminees');
+        statistiquesAcademie.noterEpreuve('epreuve.fin', versionEpreuve);
     }
     sauvegarderProgression();
     afficherParcours();
@@ -412,7 +384,7 @@ function afficherAdmission(focus) {
             nomFichier: 'diplome-apprenti-sorcier-egeor.pdf',
             generer: portrait => creerDiplomeApprenti(profilDiplome, portrait)
         };
-    }, () => noterStatistique('diplomes'));
+    }, () => statistiquesAcademie.noterEpreuve('epreuve.diplome', versionEpreuve));
 
     const actions = creerElement('div', '', 'epreuve-actions');
     const rejouer = boutonEpreuve('Repasser les épreuves', () => {

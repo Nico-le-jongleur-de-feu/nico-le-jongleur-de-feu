@@ -189,6 +189,7 @@ const epreuvesApprentis = [
         ]
     },
     {
+        id: 'ame-du-sorcier',
         titre: 'L’âme du sorcier',
         chapitre: 'Âme du sorcier',
         introduction: 'Tu as démontré tes connaissances et ton intelligence. Mais chaque sorcier est unique ! Il est temps de découvrir celui qui sommeille en toi.',
@@ -346,3 +347,15 @@ const epreuvesApprentisEldro = epreuvesApprentis.map(epreuve => ({
         return adaptation ? { ...question, ...adaptation } : question;
     })
 }));
+
+const questionsAmeDuSorcier = [...new Set([epreuvesApprentis, epreuvesApprentisEldro]
+    .flatMap(epreuves => epreuves.find(epreuve => epreuve.id === 'ame-du-sorcier').questions))];
+
+function statistiqueChoixAme(question, index) {
+    if (question.id === 'moment-prefere-eldro') {
+        return { evenement: 'epreuve.moment', detail: 'eldro:' + index };
+    }
+    return question.id === 'moment-prefere'
+        ? { evenement: 'epreuve.moment', detail: String(index) }
+        : { evenement: 'epreuve.ame', detail: question.id + ':' + index };
+}
