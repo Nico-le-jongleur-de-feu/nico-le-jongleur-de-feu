@@ -9,7 +9,6 @@
     const feuillet = livre.querySelector('.grimoire-feuillet');
     const pageUnique = matchMedia('(max-width: 760px)');
     const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
-    const cleEpreuve = 'academie-egeor.epreuve.v1';
     const { familles, runes } = grammaireRunique;
     const sorts = sortsNiveauUn;
     const dialogueRune = document.querySelector('#grimoire-fiche-rune');
@@ -107,12 +106,11 @@
     }
 
     function lireEpreuve() {
-        try {
-            const sauvegarde = JSON.parse(localStorage.getItem(cleEpreuve));
-            return sauvegarde?.reponses && Array.isArray(sauvegarde.chapitresOuverts) ? sauvegarde : null;
-        } catch {
-            return null;
-        }
+        const parcoursActuel = lireProgressionApprenti(spectacleEldro ? clesEpreuveApprentis.eldro : clesEpreuveApprentis.solo);
+        const autreParcours = lireProgressionApprenti(spectacleEldro ? clesEpreuveApprentis.solo : clesEpreuveApprentis.eldro);
+        if (parcoursActuel?.profil) return parcoursActuel;
+        if (autreParcours?.profil) return autreParcours;
+        return parcoursActuel ?? autreParcours;
     }
 
     function preparerPagesSorts() {
@@ -439,7 +437,7 @@
                 condition.textContent = 'Obtenu pour avoir ' + diplome.motifObtention + '.';
             } else if (diplome.lien) {
                 const lien = noeud('a', diplome.condition);
-                lien.href = diplome.lien;
+                lien.href = lienParcoursAcademie(diplome.lien);
                 condition.append('Pour l’obtenir, tu dois ', lien, '.');
             } else {
                 condition.textContent = 'Pour le décrocher, tu dois ' + diplome.condition + '.';
@@ -570,7 +568,7 @@
         afficherPages();
     });
     window.addEventListener('storage', evenement => {
-        if ([null, cleGrimoireRunique, cleParchemins, clePotionEgeor, cleEpreuve].includes(evenement.key)) afficherProgression();
+        if ([null, cleGrimoireRunique, cleParchemins, clePotionEgeor, ...Object.values(clesEpreuveApprentis)].includes(evenement.key)) afficherProgression();
     });
     window.addEventListener('pageshow', evenement => {
         if (evenement.persisted) afficherProgression();

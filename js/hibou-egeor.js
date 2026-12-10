@@ -12,8 +12,11 @@
     const typesDessin = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
 
     const apercuLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const renvoiApresEnvoi = formulaire.elements.namedItem('_next');
     if (apercuLocal) {
-        formulaire.elements.namedItem('_next').disabled = true;
+        renvoiApresEnvoi.disabled = true;
+    } else {
+        renvoiApresEnvoi.value = lienParcoursAcademie(renvoiApresEnvoi.value);
     }
 
     function messageDessin(fichier) {

@@ -271,3 +271,78 @@ const epreuvesApprentis = [
         ]
     }
 ];
+
+// Les deux versions partagent les mêmes épreuves. Seules les questions ci-dessous varient.
+const questionsSpectacleEldro = {
+    potion: {
+        id: 'potion-eldro',
+        texte: 'Quel a été le véritable effet de la première potion « jus d’orange hyper hydratante » qu’Egéor a donnée à Eldro ?',
+        choix: ['Invincibilité', 'Don de clairvoyance', 'Hydratation, comme son nom l’indique', 'Transformation en singe'],
+        bonne: 3,
+        piste: 'Repense à ce qui est arrivé à Eldro juste après avoir bu la potion.',
+        explication: 'La potion a transformé Eldro en singe !',
+        illustration: null
+    },
+    age: {
+        id: 'fils-eldro',
+        texte: 'Combien de fils Eldro a-t-il ?',
+        choix: ['1', '3', '7', '42'],
+        bonne: 1,
+        piste: 'Eldro a plus d’un fils. Tu peux les compter sur les doigts d’une seule main.',
+        explication: 'Eldro a trois fils.'
+    },
+    accessoire: {
+        id: 'epreuve-de-la-force-eldro',
+        texte: 'Avec quelles armes enflammées Egéor et Eldro se sont-ils affrontés lors de l’épreuve de la force ?',
+        choix: ['Des hallebardes', 'Des épées', 'Des lances', 'Des bâtons'],
+        bonne: 1,
+        piste: 'Souviens-toi de la forme de leurs armes. Chacune avait une longue lame et une poignée.',
+        explication: 'Egéor et Eldro se sont affrontés avec des épées enflammées.'
+    },
+    braises: {
+        id: 'braises-eldro',
+        texte: 'Qu’est-ce qui a provoqué les rideaux de braises lors de l’épreuve de l’âme ?'
+    },
+    'sort-final': {
+        id: 'final-eldro',
+        texte: 'Que s’est-il passé à la fin du spectacle ?',
+        choix: [
+            'Eldro n’a pas réussi à maîtriser le souffle du dragon et est rentré chez lui, penaud.',
+            'Eldro a réussi à maîtriser le souffle du dragon et a invité Egéor à le suivre chez lui.',
+            'Eldro a réussi à maîtriser le souffle du dragon et a pris la place d’Egéor comme maître du feu.',
+            'Eldro et Egéor ont invoqué un dragon et sont partis sur son dos.'
+        ],
+        bonne: 1,
+        piste: 'Repense à ce qu’Eldro a dit à Egéor dans les derniers instants du spectacle.',
+        explication: 'Eldro a maîtrisé le souffle du dragon, puis il a invité Egéor à le suivre chez lui.',
+        illustration: null
+    },
+    appreciation: {
+        id: 'appreciation-eldro',
+        choix: [
+            { texte: 'C’était génial !', reaction: 'Merci ! Tu viens d’allumer la plus belle étincelle de notre soirée.' },
+            { texte: 'Oui', reaction: 'Merci ! Ça nous fait plaisir de savoir que tu as passé un bon moment avec nous.' },
+            { texte: 'Ça pourrait être mieux', reaction: 'Merci de nous le dire. Nous allons réfléchir à ce que nous pouvons améliorer pour la prochaine fois.' },
+            { texte: 'Non', reaction: 'Merci pour ta franchise. Même après toutes ces années, nous pouvons encore apprendre et nous améliorer.' }
+        ]
+    },
+    'moment-prefere': {
+        id: 'moment-prefere-eldro',
+        choix: [
+            { texte: 'La préparation de potions', reaction: 'Nous aussi, on aime les surprises du chaudron. Eldro y réfléchira sûrement à deux fois avant de reprendre du jus d’orange !' },
+            { texte: 'Les échanges taquins entre Egéor et Eldro', reaction: 'On aime se lancer des piques presque autant que des sortilèges !' },
+            { texte: 'Le combat épique entre les deux héros', reaction: 'Nos épées ont dessiné de grands arcs de lumière. Nous sommes ravis que le duel t’ait plu !' },
+            { texte: 'Les rideaux et cascades de braises', reaction: 'Nous aussi, on avait l’impression de regarder une pluie d’étoiles !' },
+            { texte: 'Le final explosif d’étincelles et d’artifices', reaction: 'On voulait finir en faisant scintiller la nuit. Merci d’avoir gardé les yeux grands ouverts jusqu’au bout !' },
+            { texte: 'Tout le spectacle !', reaction: 'De la première potion à la dernière étincelle, merci d’avoir partagé cette aventure avec nous !' }
+        ]
+    }
+};
+
+const epreuvesApprentisEldro = epreuvesApprentis.map(epreuve => ({
+    ...epreuve,
+    questions: epreuve.questions.map(question => {
+        const adaptation = questionsSpectacleEldro[question.id];
+        return adaptation ? { ...question, ...adaptation } : question;
+    })
+}));

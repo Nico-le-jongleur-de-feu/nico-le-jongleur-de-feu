@@ -1,8 +1,9 @@
 'use strict';
 
-const cleProgression = 'academie-egeor.epreuve.v1';
+const cleProgression = spectacleEldro ? clesEpreuveApprentis.eldro : clesEpreuveApprentis.solo;
 const cleStatistiques = 'academie-egeor.statistiques.v1';
-const etapes = epreuvesApprentis.flatMap((epreuve, chapitre) =>
+const epreuvesDuParcours = spectacleEldro ? epreuvesApprentisEldro : epreuvesApprentis;
+const etapes = epreuvesDuParcours.flatMap((epreuve, chapitre) =>
     epreuve.questions.map(question => ({ question, chapitre }))
 );
 const chapitresRomains = ['I', 'II', 'III', 'IV'];
@@ -23,7 +24,7 @@ const listeChapitres = document.querySelector('#chapitres');
 const progressionEpreuve = document.querySelector('#progression');
 const texteProgression = document.querySelector('#progression-texte');
 const suiviEpreuve = document.querySelector('#suivi-epreuve');
-let progression = lireProgression();
+let progression = lireProgressionApprenti(cleProgression);
 
 function lireStockage(cle) {
     try {
@@ -31,11 +32,6 @@ function lireStockage(cle) {
     } catch {
         return null;
     }
-}
-
-function lireProgression() {
-    const sauvegarde = lireStockage(cleProgression);
-    return sauvegarde?.reponses && Array.isArray(sauvegarde.chapitresOuverts) ? sauvegarde : null;
 }
 
 function sauvegarderProgression() {
@@ -75,7 +71,7 @@ function boutonEpreuve(texte, action, classe = 'epreuve-bouton') {
 
 function lienActivites(texte) {
     const lien = creerElement('a', texte);
-    lien.href = 'academie-egeor.html#activites';
+    lien.href = lienParcoursAcademie('academie-egeor.html#activites');
     return lien;
 }
 
@@ -93,7 +89,10 @@ function afficherVue(titre, contenu, { animation, focus = true } = {}) {
 
 function afficherAccueil(focus = false) {
     parcoursEpreuve.hidden = true;
-    const message = 'Bienvenue, jeune aventurier ! Tu souhaites rejoindre mon Académie et devenir apprenti sorcier ? Il te faudra démontrer ton sens de l’observation, tes connaissances, ton intelligence et ton esprit magique. Es-tu prêt à relever mes quatre épreuves ?';
+    const titre = spectacleEldro ? 'Le défi d’Eldro et Egéor' : 'Le défi d’Egéor';
+    const message = spectacleEldro
+        ? 'Bienvenue, jeune aventurier ! Tu as vu Eldro et Egéor à l’œuvre. À ton tour de montrer ton sens de l’observation, tes connaissances, ton intelligence et ton esprit magique. Es-tu prêt à relever les quatre épreuves de l’Académie ?'
+        : 'Bienvenue, jeune aventurier ! Tu souhaites rejoindre mon Académie et devenir apprenti sorcier ? Il te faudra démontrer ton sens de l’observation, tes connaissances, ton intelligence et ton esprit magique. Es-tu prêt à relever mes quatre épreuves ?';
 
     const consentement = creerElement('details', '', 'epreuve-consentement');
     consentement.append(creerElement('summary', 'Statistiques anonymes'));
@@ -114,7 +113,7 @@ function afficherAccueil(focus = false) {
         noterStatistique('commencees');
         afficherParcours();
     });
-    afficherVue('Le défi d’Egéor', [creerElement('p', message), commencer, consentement], { focus });
+    afficherVue(titre, [creerElement('p', message), commencer, consentement], { focus });
 }
 
 function mettreAJourJauge(chapitre, nombreFranchies) {
@@ -124,7 +123,7 @@ function mettreAJourJauge(chapitre, nombreFranchies) {
     const libelle = nombreFranchies <= 1 ? ' étape franchie sur ' : ' étapes franchies sur ';
     texteProgression.textContent = nombreFranchies + libelle + etapes.length;
 
-    const reperes = epreuvesApprentis.map((epreuve, index) => {
+    const reperes = epreuvesDuParcours.map((epreuve, index) => {
         const repere = creerElement('li', '', 'epreuve-repere');
         const chiffre = creerElement('span', chapitresRomains[index], 'epreuve-romain');
         repere.append(chiffre, creerElement('span', epreuve.chapitre));
@@ -138,14 +137,14 @@ function mettreAJourJauge(chapitre, nombreFranchies) {
 function afficherParcours(focus = true) {
     const prochaine = etapes.findIndex(({ question }) => !progression.reponses[question.id]?.validee);
     if (prochaine < 0) {
-        mettreAJourJauge(epreuvesApprentis.length, etapes.length);
+        mettreAJourJauge(epreuvesDuParcours.length, etapes.length);
         afficherAdmission(focus);
         return;
     }
 
     const { question, chapitre } = etapes[prochaine];
     mettreAJourJauge(chapitre, prochaine);
-    const epreuve = epreuvesApprentis[chapitre];
+    const epreuve = epreuvesDuParcours[chapitre];
     if (!progression.chapitresOuverts.includes(epreuve.chapitre)) {
         const titre = 'Épreuve ' + chapitresRomains[chapitre] + ' · ' + epreuve.titre;
         const ouvrir = boutonEpreuve('Ouvrir cette épreuve', () => {
@@ -316,10 +315,10 @@ function terminerQuestion(question, reponse) {
     if (reponse.validee || reponse.choix === null) return;
     reponse.validee = true;
 
-    if (['appreciation', 'ressenti', 'moment-prefere', 'element'].includes(question.id)) {
+    if (['appreciation', 'appreciation-eldro', 'ressenti', 'moment-prefere', 'moment-prefere-eldro', 'element'].includes(question.id)) {
         noterStatistique(question.id, detailsDuChoix(question.choix[reponse.choix]).texte);
     }
-    if (epreuvesApprentis[1].questions.includes(question)) {
+    if (epreuvesDuParcours[1].questions.includes(question)) {
         noterStatistique('science.' + question.id, 'reponses');
         if (!reponse.erreurs.length) noterStatistique('science.' + question.id, 'premierEssai');
     }
